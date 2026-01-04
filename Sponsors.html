@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nos Sponsors — JOJ Dakar 2026 | GuideDakar2026</title>
+    <style>
+        /* ===== VARIABLES & RESET ===== */
+        :root {
+            --primary-color: #065F45;
+            --secondary-color: #fcd116;
+            --accent-color: #0088CC;
+            --dark-color: #1A1A1A;
+            --light-color: #F8F9FA;
+            --text-color: #333333;
+            --text-light: #666666;
+            --white: #FFFFFF;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 16px rgba(0,0,0,0.12);
+            --shadow-lg: 0 8px 32px rgba(0,0,0,0.15);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --border-radius: 16px;
+            --border-radius-sm: 8px;
+            --header-height: 72px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--white);
+            color: var(--text-color);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ===== UTILITAIRES ===== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background: var(--primary-color);
+            padding: 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            height: var(--header-height);
+            border-bottom: 3px solid var(--secondary-color);
+            box-shadow: var(--shadow-md);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+        }
+
+        .logo h1 {
+            color: var(--white);
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin: 0;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2px;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 12px 20px;
+            border-radius: var(--border-radius-sm);
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+
+        nav a:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        nav a.active {
+            background: var(--secondary-color);
+            color: var(--primary-color);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: transparent;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+            width: 44px;
+            height: 44px;
+            padding: 0;
+        }
+
+        /* ===== HERO SPONSORS ===== */
+        .sponsor-hero {
+            position: relative;
+            height: 400px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, #0A4A3C 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: var(--header-height);
+            overflow: hidden;
+            text-align: center;
+            padding: 0 24px;
+        }
+
+        .hero-content {
+            position: relative;
+            color: var(--white);
+            max-width: 800px;
+            z-index: 2;
+        }
+
+        .sponsor-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 16px;
+            color: var(--secondary-color);
+            text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        .sponsor-hero p {
+            font-size: 1.25rem;
+            opacity: 0.95;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* ===== SECTIONS SPONSORS ===== */
+        .sponsor-wrapper {
+            padding: 80px 0;
+        }
+
+        .sponsor-section {
+            background: var(--white);
+            padding: 48px;
+            border-radius: var(--border-radius);
+            margin-bottom: 40px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .sponsor-section h2 {
+            font-size: 1.75rem;
+            color: var(--primary-color);
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            position: relative;
+            text-align: center;
+        }
+
+        .sponsor-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--primary-color);
+        }
+
+        .sponsor-intro {
+            text-align: center;
+            color: var(--text-light);
+            margin-bottom: 32px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        /* ===== GRID SPONSORS ===== */
+        .sponsor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+            margin-top: 32px;
+        }
+
+        /* ===== CARTES SPONSORS AVEC IMAGES ===== */
+        .sponsor-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.05);
+            height: 320px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sponsor-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-color);
+        }
+
+        .sponsor-logo {
+            width: 100%;
+            height: 160px;
+            background: var(--light-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 2px solid rgba(6, 95, 69, 0.1);
+            position: relative;
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        /* Style pour les images dans les logos */
+        .sponsor-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .sponsor-card:hover .sponsor-logo img {
+            transform: scale(1.05);
+        }
+
+        /* Placeholder pour les logos sans image */
+        .sponsor-logo:empty::before {
+            content: 'LOGO';
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: rgba(6, 95, 69, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .sponsor-card.gold .sponsor-logo {
+            background: linear-gradient(135deg, #FFF8E1 0%, #FFE082 100%);
+            border-bottom: 2px solid var(--secondary-color);
+        }
+
+        .sponsor-card.silver .sponsor-logo {
+            background: linear-gradient(135deg, #F5F5F5 0%, #E0E0E0 100%);
+            border-bottom: 2px solid #C0C0C0;
+        }
+
+        .sponsor-card.bronze .sponsor-logo {
+            background: linear-gradient(135deg, #FFF3E0 0%, #FFCC80 100%);
+            border-bottom: 2px solid #CD7F32;
+        }
+
+        .sponsor-content {
+            padding: 24px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sponsor-content h3 {
+            color: var(--primary-color);
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .sponsor-content p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 16px;
+            flex: 1;
+        }
+
+        .sponsor-category {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            align-self: flex-start;
+        }
+
+        .sponsor-card.gold .sponsor-category {
+            background: var(--secondary-color);
+            color: var(--primary-color);
+        }
+
+        .sponsor-card.silver .sponsor-category {
+            background: #E0E0E0;
+            color: #333;
+        }
+
+        .sponsor-card.bronze .sponsor-category {
+            background: #FFCC80;
+            color: #5D4037;
+        }
+
+        /* ===== HIGHLIGHT PARTENAIRE - AMÉLIORÉ ET CENTRÉ ===== */
+        .partner-highlight {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #0A4A3C 100%);
+            border-radius: var(--border-radius);
+            padding: 48px;
+            margin: 48px 0;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center; /* Centrage horizontal */
+            text-align: center; /* Centrage du texte */
+        }
+
+        .partner-highlight::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 200px;
+            height: 200px;
+            background: rgba(252, 209, 22, 0.1);
+            border-radius: 50%;
+            transform: translate(100px, -100px);
+        }
+
+        .partner-highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 150px;
+            height: 150px;
+            background: rgba(252, 209, 22, 0.1);
+            border-radius: 50%;
+            transform: translate(-75px, 75px);
+        }
+
+        .partner-highlight h2 {
+            color: var(--secondary-color);
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+            width: 100%;
+        }
+
+        .partner-highlight p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+            line-height: 1.8;
+            max-width: 700px;
+        }
+
+        .partner-benefits {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 32px 0;
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            justify-content: center; /* Centre les items */
+            gap: 12px;
+            text-align: left;
+        }
+
+        .benefit-item i {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            flex-shrink: 0;
+        }
+
+        .benefit-item span {
+            font-size: 1rem;
+            opacity: 0.95;
+        }
+
+        /* Bouton centré dans partner-highlight */
+        .partner-highlight .btn {
+            margin-top: 20px;
+            padding: 16px 40px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-align: center;
+            min-width: 280px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        /* ===== CTA DEVENIR SPONSOR ===== */
+        .become-sponsor {
+            background: var(--light-color);
+            border-radius: var(--border-radius);
+            padding: 60px 48px;
+            text-align: center;
+            margin: 48px 0;
+        }
+
+        .become-sponsor h2 {
+            color: var(--primary-color);
+            font-size: 2rem;
+            margin-bottom: 16px;
+        }
+
+        .become-sponsor p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 32px;
+            line-height: 1.8;
+        }
+
+        /* ===== BOUTONS ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 36px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            cursor: pointer;
+            gap: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-primary {
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            border-color: var(--secondary-color);
+        }
+
+        .btn-primary:hover {
+            background: var(--white);
+            color: var(--primary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(252, 209, 22, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--primary-color);
+            color: var(--white);
+            border-color: var(--primary-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(6, 95, 69, 0.3);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 48px;
+            margin-bottom: 48px;
+        }
+
+        .footer-section h3 {
+            color: var(--white);
+            margin-bottom: 24px;
+            font-size: 1.25rem;
+            position: relative;
+            padding-bottom: 12px;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--secondary-color);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 12px;
+            opacity: 0.8;
+            transition: var(--transition);
+        }
+
+        .footer-section li:hover {
+            opacity: 1;
+            transform: translateX(4px);
+        }
+
+        .footer-section a {
+            color: var(--white);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-section a:hover {
+            color: var(--secondary-color);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        /* ===== RESPONSIVE DESIGN AMÉLIORÉ ===== */
+        @media (max-width: 1024px) {
+            .container {
+                padding: 0 20px;
+            }
+            
+            .sponsor-hero {
+                height: 350px;
+            }
+            
+            .sponsor-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .sponsor-section {
+                padding: 40px 32px;
+            }
+            
+            .partner-highlight {
+                padding: 40px 32px;
+            }
+            
+            .partner-benefits {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            /* Menu Burger */
+            .menu-toggle {
+                display: block;
+            }
+            
+            nav ul {
+                position: fixed;
+                top: var(--header-height);
+                left: 0;
+                right: 0;
+                background: var(--primary-color);
+                flex-direction: column;
+                padding: 20px;
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: var(--transition);
+                box-shadow: var(--shadow-lg);
+                z-index: 1000;
+            }
+            
+            nav ul.show {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            /* Hero */
+            .sponsor-hero {
+                height: 300px;
+                padding: 0 20px;
+            }
+            
+            .sponsor-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .sponsor-hero p {
+                font-size: 1.1rem;
+            }
+            
+            /* Sections */
+            .sponsor-section {
+                padding: 32px 24px;
+            }
+            
+            /* Grid */
+            .sponsor-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 24px;
+            }
+            
+            /* Partner Highlight - mobile */
+            .partner-highlight {
+                padding: 32px 24px;
+                margin: 40px 0;
+            }
+            
+            .partner-highlight h2 {
+                font-size: 1.6rem;
+            }
+            
+            .partner-highlight p {
+                font-size: 1rem;
+            }
+            
+            .partner-benefits {
+                grid-template-columns: 1fr; /* Une colonne sur mobile */
+                gap: 16px;
+            }
+            
+            .benefit-item {
+                justify-content: flex-start; /* Alignement à gauche sur mobile */
+            }
+            
+            /* Bouton mobile */
+            .partner-highlight .btn {
+                min-width: 100%;
+                padding: 14px 24px;
+                font-size: 1rem;
+            }
+            
+            /* Become Sponsor */
+            .become-sponsor {
+                padding: 48px 32px;
+            }
+            
+            .become-sponsor h2 {
+                font-size: 1.8rem;
+            }
+            
+            /* Footer */
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .sponsor-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .sponsor-card {
+                height: 300px;
+            }
+            
+            .partner-highlight .btn {
+                width: 100%;
+                display: block;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 16px;
+            }
+            
+            .sponsor-hero {
+                height: 250px;
+            }
+            
+            .sponsor-hero h1 {
+                font-size: 1.75rem;
+            }
+            
+            .sponsor-hero p {
+                font-size: 1rem;
+            }
+            
+            .sponsor-section h2 {
+                font-size: 1.5rem;
+            }
+            
+            .sponsor-section {
+                padding: 24px 20px;
+            }
+            
+            .partner-highlight {
+                padding: 24px 20px;
+            }
+            
+            .partner-highlight h2 {
+                font-size: 1.4rem;
+            }
+            
+            .benefit-item span {
+                font-size: 0.95rem;
+            }
+            
+            .become-sponsor {
+                padding: 40px 24px;
+            }
+            
+            .become-sponsor h2 {
+                font-size: 1.5rem;
+            }
+            
+            .become-sponsor p {
+                font-size: 1rem;
+            }
+            
+            .btn {
+                padding: 14px 24px;
+                font-size: 0.95rem;
+            }
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .sponsor-section,
+        .sponsor-card,
+        .partner-highlight,
+        .become-sponsor {
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-color);
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <h1>Guide2026</h1>
+            </div>
+            <nav>
+                <button class="menu-toggle">☰</button>
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="sports.html">Sports</a></li>
+                    <li><a href="news.html">Actualités</a></li>
+                    <li><a href="sponsors.html" class="active">Sponsors</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SPONSORS -->
+    <section class="sponsor-hero">
+        <div class="hero-content">
+            <h1>NOS SPONSORS & PARTENAIRES</h1>
+            <p>Ils contribuent au succès des Jeux Olympiques </p>
+        </div>
+    </section>
+
+    <!-- SPONSORS WRAPPER -->
+    <div class="container sponsor-wrapper">
+        
+        <!-- Sponsors Officiels -->
+        <section class="sponsor-section">
+            <h2>Sponsors Officiels</h2>
+            <p class="sponsor-intro">
+                Ces organisations contribuent directement au succès des Jeux Olympiques de la Jeunesse Dakar 2026.
+            </p>
+            
+            <div class="sponsor-grid">
+                <div class="sponsor-card gold">
+                    <div class="sponsor-logo">
+                        <img src="img/logo dakar.webp" alt="Comité Olympique International">
+                    </div>
+                    <div class="sponsor-content">
+                        <h3>Comité Olympique International</h3>
+                        <p>Soutien institutionnel et organisation internationale des Jeux Olympiques de la Jeunesse.</p>
+                        <span class="sponsor-category">Partenaire Fondateur</span>
+                    </div>
+                </div>
+                
+                <div class="sponsor-card gold">
+                    <div class="sponsor-logo">
+                        <img src="img/ville-dakar-logo.jpg" alt="Ville de Dakar" onerror="this.style.display='none'">
+                    </div>
+                    <div class="sponsor-content">
+                        <h3>Ville de Dakar</h3>
+                        <p>Logistique, infrastructures et accueil des délégations internationales et visiteurs.</p>
+                        <span class="sponsor-category">Ville Hôte</span>
+                    </div>
+                </div>
+                
+                <div class="sponsor-card silver">
+                    <div class="sponsor-logo">
+                        <img src="img/ministere-sport.jpg" alt="Ministère du Sport Sénégal" onerror="this.style.display='none'">
+                    </div>
+                    <div class="sponsor-content">
+                        <h3>Ministère du Sport Sénégal</h3>
+                        <p>Coordination nationale et soutien aux athlètes sénégalais et internationaux.</p>
+                        <span class="sponsor-category">Partenaire Institutionnel</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Partenaires Entreprises -->
+        <section class="sponsor-section">
+            <h2>Partenaires Entreprises</h2>
+            <p class="sponsor-intro">
+                Des acteurs économiques qui participent activement à la réussite de l'événement.
+            </p>
+            
+            <div class="sponsor-grid">
+                <div class="sponsor-card silver">
+                    <div class="sponsor-logo">
+                        <img src="img/transport-logo.jpg" alt="Transport & Mobilité" onerror="this.style.display='none'">
+                    </div>
+                    <div class="sponsor-content">
+                        <h3>Transport & Mobilité</h3>
+                        <p>Solutions de déplacement innovantes pour visiteurs, athlètes et délégations.</p>
+                        <span class="sponsor-category">Partenaire Mobilité</span>
+                    </div>
+                </div>
+                
+                <div class="sponsor-card bronze">
+                    <div class="sponsor-logo">
+                        <img src="img/tourisme-logo.jpg" alt="Hébergement & Tourisme" onerror="this.style.display='none'">
+                    </div>
+                    <div class="sponsor-content">
+                        <h3>Hébergement & Tourisme</h3>
+                        <p>Réseau d'hôtels, résidences et structures d'accueil partenaires.</p>
+                        <span class="sponsor-category">Partenaire Tourisme</span>
+                    </div>
+                </div>
+                
+                <div class="sponsor-card bronze">
+                    <div class="sponsor-logo">
+                        <img src="img/media-logo.jpg" alt="Communication & Médias" onerror="this.style.display='none'">
+                    </div>
+                    <div class="sponsor-content">
+                        <h3>Communication & Médias</h3>
+                        <p>Diffusion, couverture presse et visibilité événementielle mondiale.</p>
+                        <span class="sponsor-category">Partenaire Média</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Partenaire Premium -->
+        <section class="partner-highlight">
+            <h2>💛 Partenaire Premium : Dalal Sénégal</h2>
+            <p>Dalal Sénégal accompagne les visiteurs pendant les JOJ Dakar 2026 avec des services premium.</p>
+            
+            <div class="partner-benefits">
+                <div class="benefit-item">
+                    <i>🚗</i>
+                    <span>Transfert Aéroport AIBD</span>
+                </div>
+                <div class="benefit-item">
+                    <i>📍</i>
+                    <span>Orientation & assistance visiteurs</span>
+                </div>
+                <div class="benefit-item">
+                    <i>🏛️</i>
+                    <span>Excursions & visites guidées</span>
+                </div>
+                <div class="benefit-item">
+                    <i>⚡</i>
+                    <span>Accompagnement logistique</span>
+                </div>
+            </div>
+            
+            <a href="#" class="btn btn-primary">Découvrir nos services officiels supporters</a>
+        </section>
+
+        <!-- Devenir Sponsor -->
+        <section class="become-sponsor">
+            <h2>Devenir Sponsor de Guide Dakar 2026</h2>
+            <p>
+                Vous souhaitez promouvoir votre marque pendant les JOJ Dakar 2026 ? 
+                Rejoignez notre réseau de partenaires et bénéficiez d'une visibilité exceptionnelle.
+            </p>
+            <a href="contact.html" class="btn btn-secondary">Proposer un partenariat</a>
+        </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>GuideDakar2026</h3>
+                    <p>Votre guide pour les Jeux Olympiques de la Jeunesse 2026 à Dakar</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Navigation</h3>
+                    <ul>
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="sports.html">Sports</a></li>
+                        <li><a href="news.html">Actualités</a></li>
+                        <li><a href="sponsors.html">Sponsors</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact Sponsoring</h3>
+                    <ul>
+                        <li>sponsoring@guidedakar2026.com</li>
+                        <li>+221 33 800 00 01</li>
+                        <li>Dakar, Sénégal</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2024 GuideDakar2026. Tous droits réservés. | JOJ Dakar 2026</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menu mobile
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navUl = document.querySelector('nav ul');
+        
+        if (menuToggle) {
+            menuToggle.addEventListener('click', function() {
+                navUl.classList.toggle('show');
+                this.textContent = navUl.classList.contains('show') ? '✕' : '☰';
+            });
+        }
+        
+        // Fermer le menu en cliquant sur un lien
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                navUl.classList.remove('show');
+                if (menuToggle) menuToggle.textContent = '☰';
+            });
+        });
+        
+        // Animation des cartes au scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Observer les sections et cartes
+        document.querySelectorAll('.sponsor-section, .sponsor-card, .partner-highlight, .become-sponsor').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+        
+        // Gestion des images manquantes
+        document.querySelectorAll('.sponsor-logo img').forEach(img => {
+            img.onerror = function() {
+                this.style.display = 'none';
+                // Le placeholder s'affichera automatiquement grâce au CSS :empty
+            };
+        });
+    </script>
+</body>
+</html>

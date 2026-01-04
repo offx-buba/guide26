@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact — Guide Dakar 2026 | JOJ Dakar 2026</title>
+    <style>
+        /* ===== VARIABLES & RESET ===== */
+        :root {
+            --primary-color: #065F45;
+            --secondary-color: #fcd116;
+            --accent-color: #0088CC;
+            --dark-color: #1A1A1A;
+            --light-color: #F8F9FA;
+            --text-color: #333333;
+            --text-light: #666666;
+            --white: #FFFFFF;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 16px rgba(0,0,0,0.12);
+            --shadow-lg: 0 8px 32px rgba(0,0,0,0.15);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --border-radius: 16px;
+            --border-radius-sm: 8px;
+            --header-height: 72px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--white);
+            color: var(--text-color);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ===== UTILITAIRES ===== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background: var(--primary-color);
+            padding: 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            height: var(--header-height);
+            border-bottom: 3px solid var(--secondary-color);
+            box-shadow: var(--shadow-md);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+        }
+
+        .logo h1 {
+            color: var(--white);
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin: 0;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2px;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 12px 20px;
+            border-radius: var(--border-radius-sm);
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+
+        nav a:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        nav a.active {
+            background: var(--secondary-color);
+            color: var(--primary-color);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: transparent;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+            width: 44px;
+            height: 44px;
+            padding: 0;
+        }
+
+        /* ===== HERO CONTACT ===== */
+        .contact-hero {
+            position: relative;
+            height: 300px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, #0A4A3C 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: var(--header-height);
+            overflow: hidden;
+            text-align: center;
+            padding: 0 24px;
+        }
+
+        .hero-content {
+            position: relative;
+            color: var(--white);
+            max-width: 800px;
+            z-index: 2;
+        }
+
+        .contact-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+            color: var(--secondary-color);
+            text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        .contact-hero p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* ===== CONTACT WRAPPER ===== */
+        .contact-wrapper {
+            padding: 80px 0;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 48px;
+        }
+
+        /* ===== FORMULAIRE ===== */
+        .contact-form-box {
+            background: var(--white);
+            padding: 48px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .contact-form-box h2 {
+            font-size: 1.75rem;
+            color: var(--primary-color);
+            margin-bottom: 32px;
+            padding-bottom: 16px;
+            position: relative;
+            border-bottom: 2px solid var(--secondary-color);
+        }
+
+        .contact-form-box h2::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 60px;
+            height: 2px;
+            background: var(--primary-color);
+        }
+
+        /* ===== GROUPES DE FORMULAIRE ===== */
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: var(--border-radius-sm);
+            border: 1px solid #E5E7EB;
+            background: var(--white);
+            color: var(--text-color);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(6, 95, 69, 0.1);
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        /* ===== BOUTONS ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 36px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            cursor: pointer;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: var(--secondary-color);
+            border-color: var(--primary-color);
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(252, 209, 22, 0.3);
+        }
+
+        /* ===== NOTE DE FORMULAIRE ===== */
+        .form-note {
+            margin-top: 24px;
+            padding: 16px;
+            background: rgba(6, 95, 69, 0.05);
+            border-radius: var(--border-radius-sm);
+            border-left: 4px solid var(--secondary-color);
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* ===== INFORMATIONS DE CONTACT ===== */
+        .contact-info-box {
+            background: var(--white);
+            padding: 32px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .contact-info-box h3 {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--secondary-color);
+        }
+
+        .contact-info-list {
+            list-style: none;
+            margin-bottom: 32px;
+        }
+
+        .contact-info-list li {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .contact-info-list i {
+            color: var(--secondary-color);
+            font-size: 1.2rem;
+            margin-top: 2px;
+        }
+
+        .contact-info-list strong {
+            display: block;
+            color: var(--primary-color);
+            margin-bottom: 4px;
+            font-size: 1.1rem;
+        }
+
+        .contact-info-list span {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* ===== RÉSEAUX SOCIAUX AVEC VRAIS LOGOS ===== */
+        .social-links {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            background: var(--light-color);
+            border-radius: var(--border-radius-sm);
+            color: var(--text-color);
+            text-decoration: none;
+            transition: var(--transition);
+            border: 1px solid #E5E7EB;
+        }
+
+        .social-link:hover {
+            background: var(--primary-color);
+            color: var(--white);
+            transform: translateX(4px);
+        }
+
+        /* Logos des réseaux sociaux */
+        .social-logo {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 4px;
+            color: white;
+        }
+
+        /* Facebook */
+        .social-link.facebook:hover .social-logo.facebook-logo {
+            background: #1877F2;
+        }
+
+        .facebook-logo {
+            background: #1877F2;
+        }
+
+        /* Instagram */
+        .social-link.instagram:hover .social-logo.instagram-logo {
+            background: linear-gradient(45deg, #405DE6, #5851DB, #833AB4, #C13584, #E1306C, #FD1D1D);
+        }
+
+        .instagram-logo {
+            background: linear-gradient(45deg, #405DE6, #833AB4, #C13584, #E1306C);
+        }
+
+        /* WhatsApp */
+        .social-link.whatsapp:hover .social-logo.whatsapp-logo {
+            background: #25D366;
+        }
+
+        .whatsapp-logo {
+            background: #25D366;
+        }
+
+        /* Twitter/X */
+        .social-link.twitter:hover .social-logo.twitter-logo {
+            background: #000000;
+        }
+
+        .twitter-logo {
+            background: #000000;
+        }
+
+        /* LinkedIn */
+        .social-link.linkedin:hover .social-logo.linkedin-logo {
+            background: #0077B5;
+        }
+
+        .linkedin-logo {
+            background: #0077B5;
+        }
+
+        /* YouTube */
+        .social-link.youtube:hover .social-logo.youtube-logo {
+            background: #FF0000;
+        }
+
+        .youtube-logo {
+            background: #FF0000;
+        }
+
+        /* ===== PROMO BOX ===== */
+        .promo-box {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #0A4A3C 100%);
+            border-radius: var(--border-radius);
+            padding: 32px;
+            color: var(--white);
+            margin-top: 32px;
+        }
+
+        .promo-box h4 {
+            color: var(--secondary-color);
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+        }
+
+        .promo-box p {
+            opacity: 0.9;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .promo-box .btn {
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            border-color: var(--secondary-color);
+        }
+
+        .promo-box .btn:hover {
+            background: var(--white);
+            color: var(--primary-color);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 48px;
+            margin-bottom: 48px;
+        }
+
+        .footer-section h3 {
+            color: var(--white);
+            margin-bottom: 24px;
+            font-size: 1.25rem;
+            position: relative;
+            padding-bottom: 12px;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--secondary-color);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 12px;
+            opacity: 0.8;
+            transition: var(--transition);
+        }
+
+        .footer-section li:hover {
+            opacity: 1;
+            transform: translateX(4px);
+        }
+
+        .footer-section a {
+            color: var(--white);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-section a:hover {
+            color: var(--secondary-color);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 1024px) {
+            .container {
+                padding: 0 20px;
+            }
+            
+            .contact-container {
+                gap: 32px;
+            }
+            
+            .contact-form-box {
+                padding: 40px 32px;
+            }
+            
+            .contact-info-box {
+                padding: 32px 24px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            /* Menu Burger */
+            .menu-toggle {
+                display: block;
+            }
+            
+            nav ul {
+                position: fixed;
+                top: var(--header-height);
+                left: 0;
+                right: 0;
+                background: var(--primary-color);
+                flex-direction: column;
+                padding: 20px;
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: var(--transition);
+                box-shadow: var(--shadow-lg);
+                z-index: 1000;
+            }
+            
+            nav ul.show {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            /* Hero */
+            .contact-hero {
+                height: 250px;
+                padding: 0 20px;
+            }
+            
+            .contact-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .contact-hero p {
+                font-size: 1rem;
+            }
+            
+            /* Contact Container */
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            /* Form Box */
+            .contact-form-box {
+                padding: 32px 24px;
+            }
+            
+            /* Footer */
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 16px;
+            }
+            
+            .contact-hero {
+                height: 220px;
+            }
+            
+            .contact-hero h1 {
+                font-size: 1.75rem;
+            }
+            
+            .contact-wrapper {
+                padding: 60px 0;
+            }
+            
+            .contact-form-box h2 {
+                font-size: 1.5rem;
+            }
+            
+            .contact-info-box h3 {
+                font-size: 1.3rem;
+            }
+            
+            .form-group input,
+            .form-group textarea,
+            .form-group select {
+                padding: 12px 14px;
+            }
+            
+            .btn {
+                padding: 14px 24px;
+            }
+            
+            .social-link {
+                padding: 10px 14px;
+            }
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .contact-form-box,
+        .contact-info-box,
+        .promo-box {
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-color);
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <h1>Guide2026</h1>
+            </div>
+            <nav>
+                <button class="menu-toggle">☰</button>
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="sports.html">Sports</a></li>
+                    <li><a href="news.html">Actualités</a></li>
+                    <li><a href="sponsors.html">Sponsors</a></li>
+                    <li><a href="contact.html" class="active">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO CONTACT -->
+    <section class="contact-hero">
+        <div class="hero-content">
+            <h1>Contactez-nous</h1>
+            <p>Des questions sur les JOJ Dakar 2026 ? Notre équipe est là pour vous répondre.</p>
+        </div>
+    </section>
+
+    <!-- CONTACT WRAPPER -->
+    <div class="container contact-wrapper">
+        <div class="contact-container">
+            <!-- FORMULAIRE -->
+            <section class="contact-form-box">
+                <h2>Envoyer un message</h2>
+                
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Nom complet</label>
+                        <input type="text" id="name" name="name" placeholder="Votre nom et prénom" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Adresse email</label>
+                        <input type="email" id="email" name="email" placeholder="exemple@email.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="subject">Sujet</label>
+                        <select id="subject" name="subject" required>
+                            <option value="" disabled selected>Sélectionnez un sujet</option>
+                            <option value="info">Informations générales</option>
+                            <option value="sponsoring">Demande de partenariat</option>
+                            <option value="media">Presse & Médias</option>
+                            <option value="volunteer">Bénévolat</option>
+                            <option value="tickets">Billets & Accès</option>
+                            <option value="other">Autre</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" placeholder="Décrivez votre demande en détails..." required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Envoyer le message</button>
+                </form>
+                
+                <p class="form-note">
+                    💡 Pour les demandes de services Dalal Sénégal, précisez vos dates de séjour et besoins spécifiques.
+                </p>
+            </section>
+
+            <!-- INFORMATIONS -->
+            <aside class="contact-info-box">
+                <h3>Informations de contact</h3>
+                
+                <ul class="contact-info-list">
+                    <li>
+                        <i>📧</i>
+                        <div>
+                            <strong>Email</strong>
+                            <span>contact@guidedakar2026.com</span>
+                        </div>
+                    </li>
+                    <li>
+                        <i>📞</i>
+                        <div>
+                            <strong>Téléphone</strong>
+                            <span>+221 78 570 29 16</span>
+                        </div>
+                    </li>
+                    <li>
+                        <i>📍</i>
+                        <div>
+                            <strong>Adresse</strong>
+                            <span>Dakar, Sénégal<br>Siège des JOJ 2026</span>
+                        </div>
+                    </li>
+                </ul>
+                
+                <h3>Suivez-nous sur les réseaux</h3>
+                <div class="social-links">
+                    <a href="#" class="social-link facebook">
+                        <div class="social-logo facebook-logo">f</div>
+                        <span>Facebook - Guide Dakar 2026</span>
+                    </a>
+                    <a href="#" class="social-link instagram">
+                        <div class="social-logo instagram-logo">IG</div>
+                        <span>Instagram - @guidedakar2026</span>
+                    </a>
+                    <a href="#" class="social-link whatsapp">
+                        <div class="social-logo whatsapp-logo">WA</div>
+                        <span>WhatsApp - +221 78 570 29 16</span>
+                    </a>
+                    <a href="#" class="social-link twitter">
+                        <div class="social-logo twitter-logo">X</div>
+                        <span>Twitter/X - @GuideDakar2026</span>
+                    </a>
+                    <a href="#" class="social-link youtube">
+                        <div class="social-logo youtube-logo">YT</div>
+                        <span>YouTube - Guide Dakar 2026</span>
+                    </a>
+                </div>
+                
+                <!-- PROMO DALAL SÉNÉGAL -->
+                <div class="promo-box">
+                    <h4>Dalal Sénégal</h4>
+                    <p>Transport, assistance et visites guidées exclusives pendant les JOJ Dakar 2026.</p>
+                    <a href="#" class="btn">Découvrir nos services</a>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>GuideDakar2026</h3>
+                    <p>Votre guide complet pour les Jeux Olympiques de la Jeunesse 2026 à Dakar</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Navigation rapide</h3>
+                    <ul>
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="sports.html">Sports & Épreuves</a></li>
+                        <li><a href="news.html">Actualités</a></li>
+                        <li><a href="sponsors.html">Sponsors & Partenaires</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact rapide</h3>
+                    <ul>
+                        <li>contact@guidedakar2026.com</li>
+                        <li>+221 78 570 29 16</li>
+                        <li>Lun - Ven: 9h - 18h</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2024 GuideDakar2026. Tous droits réservés. | Jeux Olympiques de la Jeunesse Dakar 2026</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menu mobile
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navUl = document.querySelector('nav ul');
+        
+        if (menuToggle) {
+            menuToggle.addEventListener('click', function() {
+                navUl.classList.toggle('show');
+                this.textContent = navUl.classList.contains('show') ? '✕' : '☰';
+            });
+        }
+        
+        // Fermer le menu en cliquant sur un lien
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                navUl.classList.remove('show');
+                if (menuToggle) menuToggle.textContent = '☰';
+            });
+        });
+        
+        // Gestion du formulaire
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Récupérer les valeurs du formulaire
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            
+            // Validation simple
+            if (!name || !email || !subject || !message) {
+                alert('Veuillez remplir tous les champs obligatoires.');
+                return;
+            }
+            
+            // Animation de succès
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
+            
+            submitBtn.textContent = 'Envoi en cours...';
+            submitBtn.disabled = true;
+            
+            // Simuler l'envoi
+            setTimeout(() => {
+                alert(`Merci ${name} ! Votre message a bien été envoyé. Nous vous répondrons dans les plus brefs délais à ${email}.`);
+                
+                // Réinitialiser le formulaire
+                this.reset();
+                
+                // Restaurer le bouton
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+            }, 1500);
+        });
+        
+        // Animation au scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Observer les sections
+        document.querySelectorAll('.contact-form-box, .contact-info-box, .promo-box').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

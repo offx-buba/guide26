@@ -1,0 +1,1045 @@
+/* style.css - Design amélioré et professionnel */
+
+/* ===== POLICES GOOGLE FONTS ===== */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+
+/* ===== VARIABLES & RESET ===== */
+:root {
+    --primary-color: #065F45;
+    --primary-light: #0A8A65;
+    --secondary-color: #FDC52C;
+    --accent-color: #1E88E5;
+    --dark-color: #1A2B3C;
+    --light-color: #F8F9FA;
+    --gray-color: #6C757D;
+    --gray-light: #E9ECEF;
+    --white: #FFFFFF;
+    --shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    --shadow-hover: 0 12px 40px rgba(0, 0, 0, 0.12);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --border-radius: 12px;
+    --border-radius-sm: 8px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    line-height: 1.6;
+    color: var(--dark-color);
+    background-color: var(--white);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+section {
+    margin-bottom: -8rem;
+}
+
+/* ===== UTILITAIRES ===== */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.text-center { text-align: center; }
+.mb-1 { margin-bottom: 1rem; }
+.mb-2 { margin-bottom: 2rem; }
+.mt-3 { margin-top: 3rem; }
+
+/* ===== TYPOGRAPHIE AMÉLIORÉE ===== */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.3px;
+    margin-bottom: 0.75rem;
+}
+
+h1 {
+    font-size: 2.8rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 1rem;
+}
+
+h2 {
+    font-size: 2.2rem;
+    color: var(--dark-color);
+    position: relative;
+    margin-bottom: 2rem;
+}
+
+h2.section-title {
+    display: inline-block;
+    padding-bottom: 0.5rem;
+}
+
+h2.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--secondary-color), var(--accent-color));
+    border-radius: 2px;
+}
+
+h2.section-title.text-center::after {
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+h3 {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+}
+
+p {
+    margin-bottom: 1.25rem;
+    color: var(--gray-color);
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+/* ===== HEADER & NAVIGATION AMÉLIORÉS ===== */
+header {
+    background: var(--primary-color);
+    padding: 0.75rem 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    transition: var(--transition);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 1rem;
+}
+
+/* ===== LOGO H1 EN BLANC AMÉLIORÉ ===== */
+.logo {
+    position: relative;
+    z-index: 1002;
+}
+
+.logo h1 {
+    font-size: 2.2rem;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    margin: 0;
+    text-transform: uppercase;
+    color: white;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    transition: var(--transition);
+    background: none !important;
+    -webkit-background-clip: unset !important;
+    -webkit-text-fill-color: white !important;
+    color: white !important;
+}
+
+.logo h1:hover {
+    transform: scale(1.02);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+}
+
+nav a {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 0.5rem 0;
+    position: relative;
+    transition: var(--transition);
+    opacity: 0.9;
+}
+
+nav a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--white);
+    transition: var(--transition);
+}
+
+nav a:hover {
+    opacity: 1;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* ===== MENU BURGER AMÉLIORÉ ===== */
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    color: var(--white);
+    font-size: 1.5rem;
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    transition: var(--transition);
+    align-items: center;
+    justify-content: center;
+    z-index: 1003;
+}
+
+.menu-toggle:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* ===== HERO SECTION AMÉLIORÉE ===== */
+.hero {
+    background: linear-gradient(135deg, rgba(6, 95, 69, 0.95) 0%, rgba(10, 138, 101, 0.95) 100%),
+                url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    color: var(--white);
+    padding-top: 80px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 100px;
+    background: linear-gradient(to top, var(--white), transparent);
+}
+
+.hero .container {
+    position: relative;
+    z-index: 1;
+    padding: 3rem 1rem;
+}
+
+.hero h2 {
+    font-size: 3.2rem;
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    letter-spacing: -0.5px;
+}
+
+.hero p {
+    font-size: 1.3rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 3rem;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    font-weight: 300;
+}
+
+/* ===== BOUTONS AMÉLIORÉS ===== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 2.5rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.05rem;
+    transition: var(--transition);
+    border: 2px solid transparent;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    min-width: 180px;
+    gap: 0.5rem;
+}
+
+.btn::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn:hover::after {
+    width: 300px;
+    height: 300px;
+}
+
+.btn-primary {
+    background: var(--secondary-color);
+    color: var(--dark-color);
+    box-shadow: 0 4px 15px rgba(253, 197, 44, 0.3);
+}
+
+.btn-primary:hover {
+    background: #FFD700;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(253, 197, 44, 0.4);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--white);
+    border-color: var(--white);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(255, 255, 255, 0.2);
+}
+
+/* ===== SECTIONS COMMUNES AMÉLIORÉES ===== */
+section {
+    padding: 5rem 0;
+    position: relative;
+}
+
+.sports {
+    background: var(--white);
+}
+
+.news {
+    background: var(--light-color);
+}
+
+.info {
+    background: var(--white);
+}
+
+/* ===== GRIDS AMÉLIORÉES ===== */
+.sports-grid,
+.news-grid,
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+/* ===== CARTES AMÉLIORÉES ===== */
+.sport-card,
+.news-card,
+.info-card {
+    background: var(--white);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    border: 1px solid var(--gray-light);
+}
+
+.sport-card:hover,
+.news-card:hover,
+.info-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--secondary-color);
+}
+
+.sport-card::before,
+.news-card::before,
+.info-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    z-index: 1;
+}
+
+.sport-card img,
+.news-card img,
+.info-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.sport-card:hover img,
+.news-card:hover img,
+.info-card:hover img {
+    transform: scale(1.05);
+}
+
+.sport-content,
+.news-content,
+.info-content {
+    padding: 1.75rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.sport-content h3,
+.news-content h3,
+.info-content h3 {
+    font-size: 1.4rem;
+    margin-bottom: 0.75rem;
+    color: var(--primary-color);
+    position: relative;
+    padding-bottom: 0.5rem;
+}
+
+.sport-content h3::after,
+.news-content h3::after,
+.info-content h3::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40px;
+    height: 2px;
+    background: var(--secondary-color);
+}
+
+.sport-content p,
+.news-content p,
+.info-content p {
+    color: var(--gray-color);
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    flex-grow: 1;
+}
+
+/* ===== LIENS CARTES AMÉLIORÉS (BTN VERT) ===== */
+.sport-card a,
+.news-card a,
+.info-card a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--primary-color);
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: var(--transition);
+    margin-top: auto;
+    align-self: flex-start;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--border-radius-sm);
+    border: 2px solid var(--primary-color);
+}
+
+.sport-card a:hover,
+.news-card a:hover,
+.info-card a:hover {
+    background: var(--white);
+    color: var(--primary-color);
+    gap: 0.75rem;
+}
+
+.sport-card a::after,
+.news-card a::after,
+.info-card a::after {
+    content: '→';
+    transition: var(--transition);
+}
+
+.sport-card a:hover::after,
+.news-card a:hover::after,
+.info-card a:hover::after {
+    transform: translateX(4px);
+}
+
+/* ===== FOOTER VERT AMÉLIORÉ ===== */
+footer {
+    background: var(--primary-color);
+    color: var(--white);
+    padding: 4rem 0 2rem;
+    position: relative;
+}
+
+footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: #FDC52C;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 3rem;
+    margin-bottom: 3rem;
+}
+
+.footer-section h3 {
+    color: var(--white);
+    font-size: 1.3rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    padding-bottom: 0.75rem;
+}
+
+.footer-section h3::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40px;
+    height: 2px;
+    background: var(--secondary-color);
+}
+
+.footer-section p,
+.footer-section li {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 0.75rem;
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section li {
+    margin-bottom: 0.5rem;
+}
+
+.footer-section a {
+    color: rgba(255, 255, 255, 0.9);
+    text-decoration: none;
+    transition: var(--transition);
+    display: inline-block;
+}
+
+.footer-section a:hover {
+    color: var(--secondary-color);
+    transform: translateX(5px);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.sport-card,
+.news-card,
+.info-card {
+    animation: fadeInUp 0.6s ease-out forwards;
+    opacity: 0;
+}
+
+.sport-card:nth-child(2) { animation-delay: 0.1s; }
+.sport-card:nth-child(3) { animation-delay: 0.2s; }
+.news-card:nth-child(2) { animation-delay: 0.1s; }
+.news-card:nth-child(3) { animation-delay: 0.2s; }
+.info-card:nth-child(2) { animation-delay: 0.1s; }
+.info-card:nth-child(3) { animation-delay: 0.2s; }
+
+/* ===== RESPONSIVE DESIGN AMÉLIORÉ ===== */
+
+/* Tablettes et petits écrans */
+@media (max-width: 1024px) {
+    .hero {
+        min-height: 75vh;
+        background-attachment: scroll;
+    }
+    
+    .hero h2 {
+        font-size: 2.8rem;
+    }
+    
+    .sports-grid,
+    .news-grid,
+    .info-grid {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+    }
+    
+    section {
+        padding: 4rem 0;
+    }
+}
+
+/* Tablettes */
+@media (max-width: 768px) {
+    html {
+        font-size: 15px;
+    }
+    
+    section {
+        padding: 3.5rem 0;
+        margin-bottom: 0;
+    }
+    
+    .container {
+        padding: 0 15px;
+    }
+    
+    /* Header */
+    .header-content {
+        padding: 0 0.5rem;
+    }
+    
+    .logo h1 {
+        font-size: 1.8rem;
+        letter-spacing: 1px;
+    }
+    
+    /* Navigation mobile */
+    .menu-toggle {
+        display: flex;
+    }
+    
+    nav ul {
+        position: fixed;
+        top: 0;
+        left: -100%;
+        width: 85%;
+        max-width: 300px;
+        height: 100vh;
+        background: var(--primary-color);
+        flex-direction: column;
+        padding: 6rem 2rem 2rem;
+        text-align: left;
+        transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 5px 0 30px rgba(0, 0, 0, 0.2);
+        z-index: 1001;
+        overflow-y: auto;
+        gap: 0;
+    }
+    
+    nav ul.show {
+        left: 0;
+    }
+    
+    nav ul li {
+        margin: 0;
+        width: 100%;
+    }
+    
+    nav a {
+        display: block;
+        padding: 1rem 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        font-size: 1.1rem;
+    }
+    
+    nav a:last-child {
+        border-bottom: none;
+    }
+    
+    /* Hero */
+    .hero {
+        min-height: 65vh;
+        padding-top: 70px;
+    }
+    
+    .hero .container {
+        padding: 2rem 1rem;
+    }
+    
+    .hero h2 {
+        font-size: 2.2rem;
+        margin-bottom: 1.25rem;
+    }
+    
+    .hero p {
+        font-size: 1.1rem;
+        margin-bottom: 2.5rem;
+        padding: 0;
+    }
+    
+    /* Boutons */
+    .btn {
+        min-width: 160px;
+        padding: 0.9rem 2rem;
+        font-size: 1rem;
+        width: auto;
+        display: inline-flex;
+    }
+    
+    .btn-group {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        align-items: center;
+    }
+    
+    /* Grilles */
+    .sports-grid,
+    .news-grid,
+    .info-grid {
+        grid-template-columns: 1fr;
+        gap: 1.75rem;
+        margin-bottom: 2rem;
+    }
+    
+    /* Cartes */
+    .sport-card img,
+    .news-card img,
+    .info-card img {
+        height: 200px;
+    }
+    
+    .sport-content,
+    .news-content,
+    .info-content {
+        padding: 1.5rem;
+    }
+    
+    /* Footer */
+    footer {
+        padding: 3rem 0 1.5rem;
+    }
+    
+    .footer-content {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 2.5rem;
+    }
+    
+    /* Typographie */
+    h1 {
+        font-size: 2.2rem;
+    }
+    
+    h2 {
+        font-size: 1.8rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    h2.section-title::after {
+        width: 50px;
+        height: 3px;
+    }
+    
+    h3 {
+        font-size: 1.4rem;
+    }
+}
+
+/* Mobiles */
+@media (max-width: 480px) {
+    html {
+        font-size: 14px;
+    }
+    
+    .container {
+        padding: 0 12px;
+    }
+    
+    section {
+        padding: 3rem 0;
+    }
+    
+    /* Header */
+    .header-content {
+        padding: 0 0.25rem;
+    }
+    
+    .logo h1 {
+        font-size: 1.5rem;
+    }
+    
+    .menu-toggle {
+        width: 36px;
+        height: 36px;
+        font-size: 1.3rem;
+    }
+    
+    /* Hero */
+    .hero {
+        min-height: 60vh;
+        padding-top: 65px;
+    }
+    
+    .hero h2 {
+        font-size: 1.8rem;
+        line-height: 1.3;
+    }
+    
+    .hero p {
+        font-size: 1rem;
+        margin-bottom: 2rem;
+    }
+    
+    .hero::before {
+        height: 60px;
+    }
+    
+    /* Cartes */
+    .sport-card,
+    .news-card,
+    .info-card {
+        border-radius: 10px;
+    }
+    
+    .sport-card img,
+    .news-card img,
+    .info-card img {
+        height: 180px;
+    }
+    
+    .sport-content,
+    .news-content,
+    .info-content {
+        padding: 1.25rem;
+    }
+    
+    .sport-content h3,
+    .news-content h3,
+    .info-content h3 {
+        font-size: 1.3rem;
+    }
+    
+    .sport-content p,
+    .news-content p,
+    .info-content p {
+        font-size: 0.95rem;
+        margin-bottom: 1.25rem;
+    }
+    
+    /* Boutons cartes */
+    .sport-card a,
+    .news-card a,
+    .info-card a {
+        width: 100%;
+        justify-content: center;
+        padding: 0.8rem 1.25rem;
+        font-size: 0.9rem;
+    }
+    
+    /* Boutons principaux */
+    .btn {
+        min-width: 140px;
+        padding: 0.85rem 1.75rem;
+        font-size: 0.95rem;
+    }
+    
+    /* Footer */
+    footer {
+        padding: 2.5rem 0 1.25rem;
+    }
+    
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .footer-section h3 {
+        font-size: 1.2rem;
+        margin-bottom: 1rem;
+    }
+    
+    .footer-section p,
+    .footer-section li,
+    .footer-section a {
+        font-size: 0.9rem;
+    }
+    
+    /* Typographie */
+    h1 {
+        font-size: 1.9rem;
+    }
+    
+    h2 {
+        font-size: 1.5rem;
+    }
+    
+    h3 {
+        font-size: 1.25rem;
+    }
+}
+
+/* Très petits mobiles */
+@media (max-width: 360px) {
+    .hero h2 {
+        font-size: 1.6rem;
+    }
+    
+    .logo h1 {
+        font-size: 1.3rem;
+    }
+    
+    .btn {
+        min-width: 100%;
+    }
+    
+    .sports-grid,
+    .news-grid,
+    .info-grid {
+        gap: 1.25rem;
+    }
+}
+
+/* ===== AMÉLIORATIONS ACCESSIBILITÉ ===== */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+    
+    .hero {
+        background-attachment: scroll;
+    }
+    
+    .sport-card:hover img,
+    .news-card:hover img,
+    .info-card:hover img {
+        transform: none;
+    }
+}
+
+/* ===== SCROLLBAR PERSONNALISÉE ===== */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--light-color);
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(var(--primary-color), var(--primary-light));
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(var(--primary-light), var(--accent-color));
+}
+
+/* ===== EFFETS VISUELS SUPPLEMENTAIRES ===== */
+.pulse {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* ===== STYLES POUR LES IMAGES MANQUANTES ===== */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+img[src=""],
+img:not([src]) {
+    background: linear-gradient(45deg, #f0f0f0, #e0e0e0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gray-color);
+    font-size: 0.9rem;
+    font-style: italic;
+    min-height: 150px;
+}
+
+/* ===== TOUCH TARGETS AMÉLIORÉS POUR MOBILE ===== */
+@media (max-width: 768px) {
+    button,
+    a,
+    input,
+    select,
+    textarea {
+        min-height: 44px;
+        min-width: 44px;
+    }
+    
+    .menu-toggle {
+        min-height: 44px;
+        min-width: 44px;
+    }
+}
+
+/* ===== PREVENT ZOOM ON INPUT FOCUS MOBILE ===== */
+@media (max-width: 768px) {
+    input,
+    select,
+    textarea {
+        font-size: 16px !important;
+    }
+}
+
+/* ===== OVERFLOW HIDDEN POUR MENU MOBILE ===== */
+body.menu-open {
+    overflow: hidden;
+    position: fixed;
+    width: 100%;
+}

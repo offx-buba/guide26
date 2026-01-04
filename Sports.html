@@ -1,0 +1,1262 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Athlétisme - JOJ Dakar 2026 | GuideDakar2026</title>
+    <style>
+        /* ===== VARIABLES & RESET ===== */
+        :root {
+            --primary-color: #065F45;
+            --secondary-color: #fcd116;
+            --accent-color: #0088CC;
+            --dark-color: #1A1A1A;
+            --light-color: #F8F9FA;
+            --text-color: #333333;
+            --text-light: #666666;
+            --white: #FFFFFF;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 16px rgba(0,0,0,0.12);
+            --shadow-lg: 0 8px 32px rgba(0,0,0,0.15);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --border-radius: 12px;
+            --border-radius-sm: 8px;
+            --header-height: 72px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background: var(--white);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ===== UTILITAIRES ===== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background: var(--primary-color);
+            padding: 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            height: var(--header-height);
+            border-bottom: 3px solid var(--secondary-color);
+            box-shadow: var(--shadow-md);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+        }
+
+        .logo h1 {
+            color: var(--white);
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin: 0;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2px;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 12px 20px;
+            border-radius: var(--border-radius-sm);
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+
+        nav a:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        nav a.active {
+            background: var(--secondary-color);
+            color: var(--primary-color);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: transparent;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+            width: 44px;
+            height: 44px;
+            padding: 0;
+        }
+
+        /* ===== HERO SPORT ===== */
+        .sport-hero {
+            position: relative;
+            height: 400px;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: var(--header-height);
+            overflow: hidden;
+        }
+
+        .sport-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(6, 95, 69, 0.9) 0%, rgba(10, 74, 60, 0.9) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            text-align: center;
+            color: var(--white);
+            max-width: 800px;
+            padding: 0 24px;
+            z-index: 2;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 16px;
+            color: var(--secondary-color);
+            text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            opacity: 0.95;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* ===== SPORT SUMMARY ===== */
+        .sport-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+            margin: -60px auto 60px;
+            position: relative;
+            z-index: 100;
+        }
+
+        .summary-card {
+            background: var(--white);
+            padding: 24px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-md);
+            text-align: center;
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+
+        .summary-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .summary-label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        .summary-value {
+            display: block;
+            font-size: 1.1rem;
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        /* ===== SECTIONS ===== */
+        .sport-wrapper {
+            padding: 0 0 80px;
+        }
+
+        .sport-section {
+            background: var(--white);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            margin-bottom: 32px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        /* TITRES DE SECTION CENTRÉS AVEC TRAIT VERT */
+        .sport-section h2 {
+            font-size: 1.75rem;
+            color: var(--primary-color);
+            margin-bottom: 32px;
+            padding-bottom: 16px;
+            position: relative;
+            text-align: center;
+        }
+
+        .sport-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--primary-color); /* TRAIT VERT */
+        }
+
+        .sport-section p {
+            color: var(--text-color);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        /* ===== PRÉSENTATION - IMAGE SUR LE CÔTÉ SUR PC ===== */
+        .presentation-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .presentation-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .presentation-image img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* ===== FORMAT DE COMPÉTITION - 4 CARTES PAR LIGNE SUR PC ===== */
+        .format-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .discipline-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.05);
+            height: 160px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .discipline-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-color);
+        }
+
+        .discipline-image {
+            width: 100%;
+            height: 90px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .discipline-info {
+            padding: 12px;
+            text-align: center;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .discipline-info h3 {
+            color: var(--primary-color);
+            margin-bottom: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .discipline-info p {
+            color: var(--text-light);
+            font-size: 0.75rem;
+            margin: 0;
+            line-height: 1.2;
+        }
+
+        /* ===== LIEUX DE COMPÉTITION ===== */
+        .venues-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .venue-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .venue-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-color);
+        }
+
+        .venue-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .venue-info {
+            padding: 20px;
+        }
+
+        .venue-info h3 {
+            color: var(--primary-color);
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .venue-info p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        /* ===== CALENDRIER - TEXTE BLANC ===== */
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .cal-item {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #0A4A3C 100%);
+            padding: 24px;
+            border-radius: var(--border-radius);
+            color: var(--white);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .cal-item:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .cal-item strong {
+            display: block;
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            color: var(--secondary-color);
+        }
+
+        .cal-item span {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .cal-item p {
+            font-size: 0.9rem;
+            margin-top: 8px;
+            opacity: 0.9;
+            color: #FFFFFF;
+        }
+
+        /* ===== GALERIE ===== */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-grid img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: var(--border-radius-sm);
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .gallery-grid img:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* ===== BOUTONS ===== */
+        .sport-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 40px;
+            border-top: 2px solid var(--light-color);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            cursor: pointer;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: var(--secondary-color);
+            border-color: var(--primary-color);
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(252, 209, 22, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--light-color);
+            color: var(--text-color);
+            border-color: #E5E7EB;
+        }
+
+        .btn-secondary:hover {
+            background: #E5E7EB;
+            transform: translateY(-2px);
+        }
+
+        /* ===== FOOTER - BG VERT ===== */
+        footer {
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 48px;
+            margin-bottom: 48px;
+        }
+
+        .footer-section h3 {
+            color: var(--white);
+            margin-bottom: 24px;
+            font-size: 1.25rem;
+            position: relative;
+            padding-bottom: 12px;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--secondary-color);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 12px;
+            opacity: 0.8;
+            transition: var(--transition);
+        }
+
+        .footer-section li:hover {
+            opacity: 1;
+            transform: translateX(4px);
+        }
+
+        .footer-section a {
+            color: var(--white);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-section a:hover {
+            color: var(--secondary-color);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (min-width: 768px) {
+            /* FORMAT DE COMPÉTITION - 4 CARTES PAR LIGNE + AUGMENTATION */
+            .format-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 24px;
+            }
+            
+            .discipline-card {
+                height: 220px; /* Augmenté de ~37% (160px → 220px) */
+            }
+            
+            .discipline-image {
+                height: 130px; /* Augmenté de ~44% (90px → 130px) */
+            }
+            
+            .discipline-info h3 {
+                font-size: 1.1rem; /* Augmenté de ~29% */
+                margin-bottom: 8px;
+            }
+            
+            .discipline-info p {
+                font-size: 0.9rem; /* Augmenté de 20% */
+                line-height: 1.4;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            /* AUGMENTATION SUPPLÉMENTAIRE SUR GRAND ÉCRAN */
+            .format-grid {
+                gap: 30px;
+            }
+            
+            .discipline-card {
+                height: 240px; /* +50% par rapport à l'original */
+            }
+            
+            .discipline-image {
+                height: 140px; /* +55% par rapport à l'original */
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .container {
+                padding: 0 20px;
+            }
+            
+            .sport-hero {
+                height: 350px;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            /* Menu Burger */
+            .menu-toggle {
+                display: block;
+            }
+            
+            nav ul {
+                position: fixed;
+                top: var(--header-height);
+                left: 0;
+                right: 0;
+                background: var(--primary-color);
+                flex-direction: column;
+                padding: 20px;
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: var(--transition);
+                box-shadow: var(--shadow-lg);
+                z-index: 1000;
+            }
+            
+            nav ul.show {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            /* Hero */
+            .sport-hero {
+                height: 300px;
+            }
+            
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-content p {
+                font-size: 1.1rem;
+            }
+            
+            /* Sport Summary */
+            .sport-summary {
+                margin: -40px auto 40px;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px;
+            }
+            
+            .summary-card {
+                padding: 20px;
+            }
+            
+            /* Sections */
+            .sport-section {
+                padding: 32px 24px;
+            }
+            
+            /* Présentation - une colonne sur mobile */
+            .presentation-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            /* Venues Grid */
+            .venues-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+            
+            /* Gallery */
+            .gallery-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            /* Actions */
+            .sport-actions {
+                flex-direction: column;
+                gap: 16px;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            /* Footer */
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .format-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 16px;
+            }
+            
+            .sport-hero {
+                height: 250px;
+            }
+            
+            .hero-content h1 {
+                font-size: 1.75rem;
+            }
+            
+            .sport-summary {
+                grid-template-columns: 1fr;
+            }
+            
+            .sport-section h2 {
+                font-size: 1.5rem;
+            }
+            
+            .format-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .venues-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .calendar-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .cal-item span {
+                font-size: 1.25rem;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .summary-card,
+        .sport-section,
+        .cal-item,
+        .discipline-card,
+        .venue-card {
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-color);
+        }
+
+    /* POPUP PUBLICITAIRE REFAIT */
+#promo-popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    width: 30%; /* 30% de la largeur */
+    height: 30%; /* 30% de la hauteur */
+    background: var(--primary-color); /* vert */
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-hover);
+    z-index: 2000;
+    opacity: 0;
+    transition: transform 0.4s ease, opacity 0.4s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#promo-popup.show {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+}
+
+#promo-popup .popup-content {
+    position: relative;
+    text-align: center;
+    color: var(--white); /* texte blanc */
+    padding: 1rem;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+#promo-popup h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+}
+
+#promo-popup p {
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+    line-height: 1.4;
+}
+
+/* Bouton inversé : fond jaune, texte vert */
+#promo-popup .btn-inverse {
+    background: var(--secondary-color); /* jaune */
+    color: var(--primary-color); /* vert */
+    border: 2px solid var(--secondary-color);
+    padding: 0.5rem 1rem;
+    border-radius: var(--border-radius-sm);
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+#promo-popup .btn-inverse:hover {
+    background: var(--primary-color); /* vert au hover */
+    color: var(--white); /* texte blanc */
+    border: 2px solid var(--primary-color);
+}
+
+/* Bouton fermeture */
+#promo-popup .close-popup {
+    position: absolute;
+    top: 0.25rem;
+    right: 0.25rem;
+    background: transparent;
+    border: none;
+    font-size: 1.2rem;
+    color: var(--white);
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+#promo-popup .close-popup:hover {
+    color: var(--secondary-color); /* jaune au hover */
+}
+
+/* Responsive pour petit écran */
+@media (max-width: 768px) {
+    #promo-popup {
+        width: 80%;
+        height: auto;
+    }
+}
+
+
+
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <h1>Guide2026</h1>
+            </div>
+            <nav>
+                <button class="menu-toggle">☰</button>
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="sports.html">Sports</a></li>
+                    <li><a href="news.html">Actualités</a></li>
+                    <li><a href="Conseils.html">Infos pratiques</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SPORT (Vous ajouterez votre image en background) -->
+    <section class="sport-hero" style="background-image: url('img/Monument.jpg');">
+        <div class="hero-content">
+            <h1>JEUX OLYMPIQUE DAKAR 2026</h1>
+            <p>Discipline reine des Jeux Olympiques de la Jeunesse</p>
+        </div>
+    </section>
+
+    <!-- SPORT WRAPPER -->
+    <div class="container sport-wrapper">
+   
+        <!-- FORMAT DE COMPÉTITION -->
+        <section class="sport-section">
+            <h2>Format de compétition</h2>
+        
+            
+            <div class="format-grid">
+                <div class="discipline-card">
+                    <img src="SPRIT.webp" alt="Sprint" class="discipline-image">
+                    <div class="discipline-info">
+                        <h3>Sprint</h3>
+                        <p>100m, 200m, 400m</p>
+                    </div>
+                </div>
+                
+                <div class="discipline-card">
+                    <img src="MARATHON.webp" alt="Course de fond" class="discipline-image">
+                    <div class="discipline-info">
+                        <h3>Course de fond</h3>
+                        <p>800m, 1500m</p>
+                    </div>
+                </div>
+                
+                <div class="discipline-card">
+                    <img src="RELAIE.webp" alt="Relais" class="discipline-image">
+                    <div class="discipline-info">
+                        <h3>Relais</h3>
+                        <p>4×100m, 4×400m</p>
+                    </div>
+                </div>
+                
+                <div class="discipline-card">
+                    <img src="SAUT.webp" alt="Sauts" class="discipline-image">
+                    <div class="discipline-info">
+                        <h3>Sauts</h3>
+                        <p>Longueur, Hauteur, Triple</p>
+                    </div>
+                </div>
+                
+                <div class="discipline-card">
+                    <img src="JUDO.webp" alt="Lancers" class="discipline-image">
+                    <div class="discipline-info">
+                        <h3>Judo</h3>
+                        
+                    </div>
+                </div>
+
+                <div class="discipline-card">
+                    <img src="LUTTE.webp" alt="Haies" class="discipline-image">
+                    <div class="discipline-info">
+                        <h3>Lutte de plage</h3>
+                       
+                    </div>
+                </div>
+
+                <div class="discipline-card">
+                    <img src="FOOTBALL2 (1).webp" alt="Décathlon" class="discipline-image">
+                    <div class="discipline-info">
+                        <h3>Football</h3>
+                      
+                    </div>
+                </div>
+
+                <div class="discipline-card">
+                    <img src="FOOTBALL2 (2).webp" alt="Marche" class="discipline-image">
+                    <div class="discipline-info">
+                        <h3>Basket</h3>
+                       
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRÉSENTATION -->
+        <section class="sport-section">
+            <h2>Présentation</h2>
+            <div class="presentation-content">
+                <div class="presentation-text">
+                    <p>
+                        L'athlétisme est la discipline reine des Jeux Olympiques de la Jeunesse, mettant en valeur 
+                        la vitesse, l'endurance, la puissance et la technique à travers différentes épreuves 
+                        individuelles et collectives.
+                    </p>
+                    <p>
+                        À Dakar 2026, les jeunes athlètes du monde entier s'affronteront dans un esprit de fair-play 
+                        et d'excellence, avec des épreuves adaptées aux catégories d'âge 15-18 ans.
+                    </p>
+                </div>
+                <div class="presentation-image">
+                    <img src="FOOTBALL2 (3).webp" alt="Athlétisme en action">
+                </div>
+            </div>
+        </section>
+
+        <!-- LIEUX DE COMPÉTITION -->
+        <section class="sport-section">
+            <h2>Lieux de compétition</h2>
+            <p>
+                Les épreuves d'athlétisme se dérouleront dans différents sites modernes à Dakar et Diamniadio, 
+                offrant aux athlètes des installations de classe mondiale.
+            </p>
+            
+            <div class="venues-grid">
+                <div class="venue-card">
+                    <img src="stade abdoulaye  wade .jpeg" alt="Stade Abdoulaye Wade" class="venue-image">
+                    <div class="venue-info">
+                        <h3>Stade Abdoulaye Wade</h3>
+                        <p>Site principal pour les épreuves d'athlétisme - Diamniadio</p>
+                    </div>
+                </div>
+                
+                <div class="venue-card">
+                    <img src="stadeleopold2.webp" alt="Stade de l'Amitié" class="venue-image">
+                    <div class="venue-info">
+                        <h3>Stade de l'Amitié</h3>
+                        <p>Épreuves de qualification et d'entraînement - Dakar</p>
+                    </div>
+                </div>
+                
+                <div class="venue-card">
+                    <img src="complexe.webp" alt="Piste d'athlétisme" class="venue-image">
+                    <div class="venue-info">
+                        <h3>Complexe Sportif</h3>
+                        <p>Centre d'entraînement et de préparation</p>
+                    </div>
+                </div>
+                
+                <div class="venue-card">
+                    <img src="dakar arena.webp" alt="Arène Nationale" class="venue-image">
+                    <div class="venue-info">
+                        <h3>Arène Nationale</h3>
+                        <p>Cérémonies et événements spéciaux</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CALENDRIER -->
+        <section class="sport-section">
+            <h2>Calendrier</h2>
+
+            
+            <div class="calendar-grid">
+                <div class="cal-item">
+                    <strong>Jour 1</strong>
+                    <span>15 Octobre</span>
+                    <p>Qualifications - Courses</p>
+                </div>
+                <div class="cal-item">
+                    <strong>Jour 2</strong>
+                    <span>16 Octobre</span>
+                    <p>Qualifications - Sauts/Lancers</p>
+                </div>
+                <div class="cal-item">
+                    <strong>Jour 3</strong>
+                    <span>17 Octobre</span>
+                    <p>Demi-finales</p>
+                </div>
+                <div class="cal-item">
+                    <strong>Jour 4</strong>
+                    <span>18 Octobre</span>
+                    <p>Finales</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- GALERIE -->
+        <section class="sport-section">
+            <h2>Galerie</h2>
+            
+            <div class="gallery-grid">
+                <img src="ATLETISME.webp" alt="Athlétisme">
+                <img src="stadesenegal (1).webp" alt="Stade Abdoulaye Wade">
+                <img src="FOOTBALL2 (1).webp" alt="Cérémonie">
+                <img src="FOOTBALL2 (2).webp" alt="Spectateurs">
+                <img src="FOOTBALL2 (3).webp" alt="Compétition">
+                <img src="arene national.webp" alt="Arène nationale">
+            </div>
+        </section>
+
+        <!-- ACTIONS -->
+        <section class="sport-actions">
+            <a href="sports.html" class="btn btn-secondary">← Retour aux sports</a>
+            <a href="#" class="btn btn-primary">Voir les résultats</a>
+        </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>GuideDakar2026</h3>
+                    <p>Votre guide pour les Jeux Olympiques de la Jeunesse 2026 à Dakar</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Navigation</h3>
+                    <ul>
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="sports.html">Sports</a></li>
+                        <li><a href="news.html">Actualités</a></li>
+                        <li><a href="infos.html">Infos pratiques</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <ul>
+                        <li>contact@guidedakar2026.com</li>
+                        <li>+221 33 800 00 00</li>
+                        <li>Dakar, Sénégal</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2024 GuideDakar2026. Tous droits réservés. | JOJ Dakar 2026</p>
+            </div>
+        </div>
+
+    </footer>
+<!-- POPUP PUBLICITAIRE -->
+<div id="promo-popup">
+    <div class="popup-content">
+        <button class="close-popup">&times;</button>
+        <h3>Meilleur guide pour les JOJ Dalal Sénégal</h3>
+        <p>Découvrez toutes les informations pour profiter pleinement des Jeux Olympiques de la Jeunesse à Dakar !</p>
+        <a href="https://dalalsenegal.com" target="_blank" class="btn btn-primary">Visiter</a>
+    </div>
+</div>
+
+    <script>
+        // Menu mobile
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navUl = document.querySelector('nav ul');
+        
+        if (menuToggle) {
+            menuToggle.addEventListener('click', function() {
+                navUl.classList.toggle('show');
+                this.textContent = navUl.classList.contains('show') ? '✕' : '☰';
+            });
+        }
+        
+        // Fermer le menu en cliquant sur un lien
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                navUl.classList.remove('show');
+                if (menuToggle) menuToggle.textContent = '☰';
+            });
+        });
+        
+        // Gestion des images manquantes
+        document.querySelectorAll('img').forEach(img => {
+            img.onerror = function() {
+                const parent = this.parentElement;
+                const className = this.className;
+                
+                if (this.src.includes('ATLETISME.webp')) {
+                    // Pour l'image du hero
+                    const hero = document.querySelector('.sport-hero');
+                    if (hero) {
+                        hero.style.background = 'linear-gradient(135deg, var(--primary-color) 0%, #0A4A3C 100%)';
+                    }
+                } else if (className.includes('discipline-image')) {
+                    // Pour les cartes de discipline
+                    this.style.display = 'none';
+                    const placeholder = document.createElement('div');
+                    placeholder.style.cssText = `
+                        width: 100%;
+                        height: 90px;
+                        background: linear-gradient(135deg, #f0f0f0 0%, #e0e0e0 100%);
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        color: #999;
+                        font-size: 1.5rem;
+                    `;
+                    
+                    // Icônes différentes selon la discipline
+                    const altText = this.alt.toLowerCase();
+                    if (altText.includes('sprint')) placeholder.innerHTML = '⚡';
+                    else if (altText.includes('fond')) placeholder.innerHTML = '🏃‍♂️';
+                    else if (altText.includes('relais')) placeholder.innerHTML = '🔄';
+                    else if (altText.includes('saut')) placeholder.innerHTML = '🦘';
+                    else if (altText.includes('lancer')) placeholder.innerHTML = '🎯';
+                    else if (altText.includes('haies')) placeholder.innerHTML = '🏃‍♀️';
+                    else if (altText.includes('decathlon')) placeholder.innerHTML = '🏅';
+                    else if (altText.includes('marche')) placeholder.innerHTML = '🚶‍♂️';
+                    else placeholder.innerHTML = '🏃‍♂️';
+                    
+                    this.parentNode.insertBefore(placeholder, this);
+                } else if (className.includes('venue-image')) {
+                    // Pour les cartes de lieux
+                    this.style.display = 'none';
+                    const placeholder = document.createElement('div');
+                    placeholder.style.cssText = `
+                        width: 100%;
+                        height: 180px;
+                        background: linear-gradient(135deg, #f0f0f0 0%, #e0e0e0 100%);
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        color: #999;
+                        font-size: 2rem;
+                    `;
+                    placeholder.innerHTML = '🏟️';
+                    this.parentNode.insertBefore(placeholder, this);
+                } else if (className.includes('gallery-grid')) {
+                    // Pour la galerie
+                    this.style.display = 'none';
+                    const parentDiv = this.parentElement;
+                    if (parentDiv && parentDiv.classList.contains('gallery-grid')) {
+                        const placeholder = document.createElement('div');
+                        placeholder.style.cssText = `
+                            width: 100%;
+                            height: 150px;
+                            background: linear-gradient(135deg, #f0f0f0 0%, #e0e0e0 100%);
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            color: #999;
+                            font-size: 1.5rem;
+                            border-radius: var(--border-radius-sm);
+                        `;
+                        placeholder.innerHTML = '📷';
+                        this.parentNode.insertBefore(placeholder, this);
+                    }
+                }
+            };
+        });
+    </script>
+
+    <script>
+    // Afficher le popup après 30 secondes
+    setTimeout(() => {
+        document.getElementById('promo-popup').classList.add('show');
+    }, 30000);
+
+    // Fermer le popup au clic sur la croix
+    document.querySelector('#promo-popup .close-popup').addEventListener('click', () => {
+        document.getElementById('promo-popup').classList.remove('show');
+    });
+</script>
+
+</body>
+</html>

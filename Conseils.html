@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conseils & Préparations — JOJ Dakar 2026 | GuideDakar2026</title>
+    <!-- Font Awesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* ===== VARIABLES & RESET ===== */
+    :root {
+        --primary-color: #065F45;      /* Vert foncé principal */
+        --secondary-color: #FCD116;    /* Jaune - utilisé seulement pour accents */
+        --accent-color: #0A8C6B;       /* Vert clair pour accents */
+        --light-green: #E8F5F0;        /* Vert très clair */
+        --dark-color: #1A1A1A;
+        --light-color: #F8F9FA;
+        --text-color: #333333;
+        --text-light: #666666;
+        --card-bg: #FFFFFF;
+        --white: #FFFFFF;
+        --shadow-sm: 0 2px 8px rgba(6, 95, 69, 0.08);
+        --shadow-md: 0 4px 16px rgba(6, 95, 69, 0.12);
+        --shadow-lg: 0 8px 32px rgba(6, 95, 69, 0.15);
+        --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        --border-radius: 12px;
+        --border-radius-sm: 6px;
+        --header-height: 72px;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        background: var(--white);
+        color: var(--text-color);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ===== UTILITAIRES ===== */
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 24px;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+        background: var(--primary-color);
+        padding: 0;
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 1000;
+        height: var(--header-height);
+        box-shadow: var(--shadow-md);
+    }
+
+    .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 100%;
+    }
+
+    .logo h1 {
+        color: var(--white);
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    nav {
+        display: flex;
+        align-items: center;
+    }
+
+    nav ul {
+        display: flex;
+        list-style: none;
+        gap: 4px;
+        margin: 0;
+        padding: 0;
+    }
+
+    nav a {
+        color: var(--white);
+        text-decoration: none;
+        font-weight: 600;
+        padding: 12px 20px;
+        border-radius: var(--border-radius-sm);
+        transition: var(--transition);
+        font-size: 0.95rem;
+    }
+
+    nav a:hover {
+        background: rgba(255, 255, 255, 0.1);
+    }
+
+    nav a.active {
+        background: var(--accent-color);
+        color: var(--white);
+    }
+
+    .menu-toggle {
+        display: none;
+        background: transparent;
+        border: 1px solid var(--white);
+        color: var(--white);
+        font-size: 1.5rem;
+        cursor: pointer;
+        width: 44px;
+        height: 44px;
+        border-radius: var(--border-radius-sm);
+        transition: var(--transition);
+    }
+
+    .menu-toggle:hover {
+        background: rgba(255, 255, 255, 0.1);
+    }
+
+    /* ===== HERO CONSEILS ===== */
+    .conseil-hero {
+        position: relative;
+        height: 300px;
+        background: linear-gradient(135deg, var(--primary-color) 0%, #054835 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: var(--header-height);
+        overflow: hidden;
+        text-align: center;
+        padding: 0 24px;
+    }
+
+    .hero-content {
+        position: relative;
+        color: var(--white);
+        max-width: 800px;
+        z-index: 2;
+    }
+
+    .conseil-hero h1 {
+        font-size: 2.5rem;
+        margin-bottom: 16px;
+        color: var(--white);
+    }
+
+    .conseil-hero p {
+        font-size: 1.1rem;
+        opacity: 0.9;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    /* ===== CONSEILS WRAPPER ===== */
+    .conseil-wrapper {
+        padding: 80px 0;
+    }
+
+    .conseil-main {
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+    }
+
+    /* ===== CONSEIL PRINCIPAL ===== */
+    .conseil-card {
+        background: var(--white);
+        padding: 40px;
+        border-radius: var(--border-radius);
+        box-shadow: var(--shadow-md);
+        border: 1px solid rgba(6, 95, 69, 0.1);
+        transition: var(--transition);
+    }
+
+    .conseil-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .conseil-card h2 {
+        color: var(--primary-color);
+        font-size: 1.8rem;
+        margin-bottom: 20px;
+        padding-bottom: 16px;
+        border-bottom: 3px solid var(--accent-color);
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .conseil-card > p {
+        color: var(--text-light);
+        font-size: 1.1rem;
+        line-height: 1.7;
+        margin-bottom: 28px;
+    }
+
+    /* ===== LISTE DE CONSEILS ===== */
+    .conseil-list {
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 12px;
+        margin-top: 24px;
+    }
+
+    .conseil-list li {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 16px;
+        background: rgba(6, 95, 69, 0.05);
+        border-radius: var(--border-radius-sm);
+        border-left: 4px solid var(--accent-color);
+        transition: var(--transition);
+    }
+
+    .conseil-list li:hover {
+        background: rgba(6, 95, 69, 0.1);
+        transform: translateX(8px);
+    }
+
+    .conseil-list li i {
+        font-size: 1.2rem;
+        color: var(--primary-color);
+        flex-shrink: 0;
+        width: 24px;
+        text-align: center;
+    }
+
+    /* ===== GRID DE CONSEILS ===== */
+    .conseil-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 24px;
+        margin-top: 20px;
+    }
+
+    .conseil-box {
+        background: var(--white);
+        padding: 30px;
+        border-radius: var(--border-radius);
+        box-shadow: var(--shadow-sm);
+        border: 1px solid rgba(6, 95, 69, 0.1);
+        transition: var(--transition);
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .conseil-box::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: var(--accent-color);
+    }
+
+    .conseil-box:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--shadow-lg);
+        border-color: var(--primary-color);
+    }
+
+    .conseil-box h3 {
+        color: var(--primary-color);
+        font-size: 1.3rem;
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .conseil-box h3 i {
+        color: var(--primary-color);
+        font-size: 1.5rem;
+        width: 30px;
+        text-align: center;
+    }
+
+    .conseil-box p {
+        color: var(--text-light);
+        line-height: 1.6;
+        font-size: 0.95rem;
+        margin-bottom: 24px;
+        flex: 1;
+    }
+
+    /* ===== BOUTONS DE CATÉGORIES ===== */
+    .categorie-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 14px 24px;
+        border-radius: var(--border-radius-sm);
+        background: var(--primary-color);
+        color: var(--white);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.95rem;
+        transition: var(--transition);
+        border: 2px solid transparent;
+        gap: 8px;
+        margin-top: auto;
+        width: 100%;
+        text-align: center;
+    }
+
+    .categorie-btn:hover {
+        background: var(--accent-color);
+        color: var(--white);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(6, 95, 69, 0.3);
+    }
+
+    .categorie-btn i {
+        font-size: 1rem;
+        color: var(--white);
+    }
+
+    /* ===== PROMO DALAL SÉNÉGAL ===== */
+    .promo-conseil {
+        background: linear-gradient(135deg, var(--primary-color) 0%, #054835 100%);
+        border-radius: var(--border-radius);
+        padding: 40px;
+        color: var(--white);
+        margin-top: 32px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .promo-conseil::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 150px;
+        height: 150px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        transform: translate(75px, -75px);
+    }
+
+    .promo-conseil h3 {
+        color: var(--white);
+        font-size: 1.8rem;
+        margin-bottom: 16px;
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .promo-conseil > p {
+        opacity: 0.9;
+        margin-bottom: 24px;
+        line-height: 1.6;
+        position: relative;
+        z-index: 1;
+    }
+
+    .promo-conseil ul {
+        list-style: none;
+        margin: 24px 0 32px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .promo-conseil li {
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        opacity: 0.9;
+    }
+
+    .promo-conseil li i {
+        color: var(--white);
+        font-size: 1.2rem;
+    }
+
+    /* ===== BOUTONS ===== */
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px 36px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 1rem;
+        transition: var(--transition);
+        border: 2px solid transparent;
+        cursor: pointer;
+        gap: 10px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .btn-primary {
+        background: var(--accent-color);
+        color: var(--white);
+        border-color: var(--accent-color);
+    }
+
+    .btn-primary:hover {
+        background: var(--primary-color);
+        color: var(--white);
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(6, 95, 69, 0.3);
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+        background: var(--primary-color);
+        color: var(--white);
+        padding: 60px 0 30px;
+    }
+
+    .footer-content {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 48px;
+        margin-bottom: 48px;
+    }
+
+    .footer-section h3 {
+        color: var(--white);
+        margin-bottom: 24px;
+        font-size: 1.25rem;
+        position: relative;
+        padding-bottom: 12px;
+    }
+
+    .footer-section h3::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 40px;
+        height: 3px;
+        background: var(--accent-color);
+    }
+
+    .footer-section ul {
+        list-style: none;
+    }
+
+    .footer-section li {
+        margin-bottom: 12px;
+        opacity: 0.8;
+        transition: var(--transition);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .footer-section li:hover {
+        opacity: 1;
+        transform: translateX(4px);
+    }
+
+    .footer-section a {
+        color: var(--white);
+        text-decoration: none;
+        transition: var(--transition);
+    }
+
+    .footer-section a:hover {
+        color: var(--accent-color);
+    }
+
+    .footer-bottom {
+        text-align: center;
+        padding-top: 30px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        opacity: 0.7;
+        font-size: 0.9rem;
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .conseil-card,
+    .conseil-box,
+    .promo-conseil {
+        animation: fadeIn 0.6s ease forwards;
+    }
+
+    .conseil-box:nth-child(2) { animation-delay: 0.1s; }
+    .conseil-box:nth-child(3) { animation-delay: 0.2s; }
+    .conseil-box:nth-child(4) { animation-delay: 0.3s; }
+    .conseil-box:nth-child(5) { animation-delay: 0.4s; }
+    .conseil-box:nth-child(6) { animation-delay: 0.5s; }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar {
+        width: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: #f1f1f1;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: var(--primary-color);
+        border-radius: 5px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: var(--accent-color);
+    }
+
+    /* ===== RESPONSIVE DESIGN ===== */
+    @media (max-width: 1024px) {
+        .container {
+            padding: 0 20px;
+        }
+        
+        .conseil-hero {
+            height: 280px;
+        }
+        
+        .conseil-hero h1 {
+            font-size: 2.2rem;
+        }
+        
+        .conseil-card {
+            padding: 32px;
+        }
+        
+        .conseil-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 768px) {
+        .menu-toggle {
+            display: block;
+        }
+        
+        nav ul {
+            position: fixed;
+            top: var(--header-height);
+            left: 0;
+            right: 0;
+            background: var(--primary-color);
+            flex-direction: column;
+            padding: 20px;
+            transform: translateY(-100%);
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            box-shadow: var(--shadow-lg);
+            z-index: 1000;
+        }
+        
+        nav ul.show {
+            transform: translateY(0);
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .conseil-hero {
+            height: 250px;
+            padding: 0 20px;
+        }
+        
+        .conseil-hero h1 {
+            font-size: 1.8rem;
+        }
+        
+        .conseil-hero p {
+            font-size: 1rem;
+        }
+        
+        .conseil-card {
+            padding: 24px;
+        }
+        
+        .conseil-card h2 {
+            font-size: 1.6rem;
+        }
+        
+        .conseil-list {
+            grid-template-columns: 1fr;
+        }
+        
+        .conseil-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .promo-conseil {
+            padding: 32px 24px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .container {
+            padding: 0 16px;
+        }
+        
+        .conseil-hero {
+            height: 220px;
+        }
+        
+        .conseil-hero h1 {
+            font-size: 1.6rem;
+        }
+        
+        .conseil-wrapper {
+            padding: 60px 0;
+        }
+        
+        .conseil-card h2 {
+            font-size: 1.4rem;
+        }
+        
+        .conseil-box h3 {
+            font-size: 1.2rem;
+        }
+        
+        .btn, .categorie-btn {
+            padding: 14px 20px;
+            font-size: 0.9rem;
+        }
+    }
+</style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <h1>Guide2026</h1>
+            </div>
+            <nav>
+                <button class="menu-toggle">☰</button>
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="sports.html">Sports</a></li>
+                    <li><a href="news.html">Actualités</a></li>
+                    <li><a href="sponsors.html">Sponsors</a></li>
+                    <li><a href="Conseils.html">Conseils</a></li>
+                    <li><a href="Page Contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO CONSEILS -->
+    <section class="conseil-hero">
+        <div class="hero-content">
+            <h1>Conseils & Préparations — JOJ Dakar 2026</h1>
+            <p>Tout ce qu'il faut savoir pour bien préparer votre séjour au Sénégal</p>
+        </div>
+    </section>
+
+    <!-- CONSEILS WRAPPER -->
+    <div class="container conseil-wrapper">
+        <div class="conseil-main">
+
+
+
+            <!-- Catégories de conseils avec boutons -->
+            <div class="conseil-grid">
+                <div class="conseil-box">
+                    <h3><i class="fas fa-plane"></i> Conseils Voyage</h3>
+                    <p>Heures d'arrivées recommandées, formalités douanières, gestion des bagages, taxis depuis l'aéroport AIBD.</p>
+                    <a href="#conseil-voyage" class="categorie-btn" data-category="voyage">
+                        <i class="fas fa-eye"></i>
+                        Voir les conseils voyage
+                    </a>
+                </div>
+
+                <div class="conseil-box">
+                    <h3><i class="fas fa-hotel"></i> Hébergement</h3>
+                    <p>Zones pratiques : Dakar Plateau, Almadies, Yoff, Diamniadio. Réservation précoce recommandée.</p>
+                    <a href="#conseil-hebergement" class="categorie-btn" data-category="hebergement">
+                        <i class="fas fa-eye"></i>
+                        Voir les conseils hébergement
+                    </a>
+                </div>
+
+                <div class="conseil-box">
+                    <h3><i class="fas fa-sun"></i> Météo & Saison</h3>
+                    <p>Température moyenne : 25°C. Hydratation régulière et protection solaire indispensables.</p>
+                    <a href="#conseil-meteo" class="categorie-btn" data-category="meteo">
+                        <i class="fas fa-eye"></i>
+                        Voir les conseils météo
+                    </a>
+                </div>
+
+                <div class="conseil-box">
+                    <h3><i class="fas fa-wallet"></i> Budget & Dépenses</h3>
+                    <p>Change CFA franc, paiements mobile money, retraits sécurisés, coût de la vie moyenne.</p>
+                    <a href="#conseil-budget" class="categorie-btn" data-category="budget">
+                        <i class="fas fa-eye"></i>
+                        Voir les conseils budget
+                    </a>
+                </div>
+
+                <div class="conseil-box">
+                    <h3><i class="fas fa-taxi"></i> Transport Local</h3>
+                    <p>Taxis, TER Dakar-Diamniadio, VTC sécurisés, déplacements entre sites sportifs.</p>
+                    <a href="#conseil-transport" class="categorie-btn" data-category="transport">
+                        <i class="fas fa-eye"></i>
+                        Voir les conseils transport
+                    </a>
+                </div>
+
+                <div class="conseil-box">
+                    <h3><i class="fas fa-shield-alt"></i> Sécurité & Comportement</h3>
+                    <p>Zones touristiques sûres, respect des coutumes locales, précautions standard recommandées.</p>
+                    <a href="#conseil-securite" class="categorie-btn" data-category="securite">
+                        <i class="fas fa-eye"></i>
+                        Voir les conseils sécurité
+                    </a>
+                </div>
+            </div>
+
+ 
+
+            <!-- Promotion Dalal Sénégal -->
+            <div class="promo-conseil">
+                <h3><i class="fas fa-star"></i> Astuce Dalal Sénégal</h3>
+                <p>Notre équipe accompagne les visiteurs pendant les JOJ Dakar 2026 :</p>
+
+                <ul>
+                    <li><i class="fas fa-check"></i> Transfert Aéroport AIBD</li>
+                    <li><i class="fas fa-check"></i> Assistance & orientation</li>
+                    <li><i class="fas fa-check"></i> Visites guidées & excursions</li>
+                    <li><i class="fas fa-check"></i> Accompagnement logistique</li>
+                    <li><i class="fas fa-check"></i> Service 24h/7j</li>
+                </ul>
+
+                <a href="#" class="btn btn-primary">
+                    <i class="fas fa-search"></i>
+                    Découvrir nos services
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>GuideDakar2026</h3>
+                    <p>Votre guide complet pour les Jeux Olympiques de la Jeunesse 2026 à Dakar</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Navigation</h3>
+                    <ul>
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="sports.html">Sports & Épreuves</a></li>
+                        <li><a href="news.html">Actualités</a></li>
+                        <li><a href="conseils.html">Conseils & Préparations</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Assistance</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> contact@guidedakar2026.com</li>
+                        <li><i class="fas fa-phone"></i> +221 78 570 29 16</li>
+                        <li><i class="fas fa-clock"></i> Assistance 24h/24</li>
+                        <li><i class="fab fa-whatsapp"></i> WhatsApp: +221 78 570 29 16</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2024 GuideDakar2026. Tous droits réservés. | Jeux Olympiques de la Jeunesse Dakar 2026</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL POUR LES CONSEILS DÉTAILLÉS -->
+    <div id="conseilModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <div class="modal-header">
+                <i id="modalIcon"></i>
+                <h2 id="modalTitle"></h2>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+            <button class="btn btn-primary" style="width: 100%; margin-top: 30px;" id="modalCloseBtn">Fermer</button>
+        </div>
+    </div>
+
+    <script>
+        // Menu mobile
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navUl = document.querySelector('nav ul');
+        
+        if (menuToggle) {
+            menuToggle.addEventListener('click', function() {
+                navUl.classList.toggle('show');
+                this.textContent = navUl.classList.contains('show') ? '✕' : '☰';
+            });
+        }
+        
+        // Fermer le menu en cliquant sur un lien
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                navUl.classList.remove('show');
+                if (menuToggle) menuToggle.textContent = '☰';
+            });
+        });
+        
+        // Animation au scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Observer les sections
+        document.querySelectorAll('.conseil-card, .conseil-box, .promo-conseil').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+
+
+
+
+document.querySelectorAll(".categorie-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+
+        const category = btn.getAttribute("data-category");
+
+        // Redirection vers la page description + paramètre catégorie
+        window.location.href = `conseil-description.html?categorie=${encodeURIComponent(category)}`;
+    });
+});
+
+
+
+
+        </script>    
+        </body>
+        </html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ajouter un conseil</title>
+<style>
+    body { font-family: Poppins, sans-serif; background: #f7f6f2; padding: 20px; }
+    h1 { text-align: center; margin-bottom: 20px; }
+    form { max-width: 600px; margin: 0 auto; background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+    label { display: block; margin-top: 15px; font-weight: bold; }
+    input[type="text"], textarea, select { width: 100%; padding: 10px; margin-top: 5px; border-radius: 5px; border: 1px solid #ccc; font-size: 14px; }
+    textarea { resize: vertical; }
+    input[type="file"] { margin-top: 10px; }
+    button { margin-top: 20px; padding: 12px 20px; background: #F6d238; border: none; border-radius: 5px; font-weight: bold; cursor: pointer; }
+    button:hover { background: #e0c130; }
+    .message { margin-top: 15px; text-align: center; }
+</style>
+</head>
+<body>
+
+<h1>Ajouter un nouveau conseil</h1>
+
+<form id="conseilForm">
+    <label for="titre">Titre *</label>
+    <input type="text" id="titre" maxlength="120" required placeholder="Titre du conseil">
+
+    <label for="description">Description *</label>
+    <textarea id="description" maxlength="200" required placeholder="Brève description"></textarea>
+
+    <label for="contenu">Contenu *</label>
+    <textarea id="contenu" required placeholder="Contenu détaillé"></textarea>
+
+    <label for="categorie">Catégorie *</label>
+    <select id="categorie" required>
+        <option value="">Sélectionnez</option>
+        <option value="voyage">Voyage</option>
+        <option value="hébergement">Hébergement</option>
+        <option value="transport">Transport</option>
+        <option value="budget">Budget</option>
+        <option value="sécurité">Sécurité</option>
+        <option value="météo & saison">Météo & Saison</option>
+    </select>
+
+    <label for="enVedette">En vedette</label>
+    <select id="enVedette">
+        <option value="Non">Non</option>
+        <option value="Oui">Oui</option>
+    </select>
+
+    <label for="image">Image *</label>
+    <input type="file" id="image" accept="image/*" required>
+
+    <button type="submit">Créer le conseil</button>
+    <button type="reset">Réinitialiser</button>
+
+    <div class="message" id="message"></div>
+</form>
+
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm";
+
+// ===== CONFIG =====
+const SUPABASE_CONFIG = {
+    url: 'https://vsnubijgvtcqcykukupd.supabase.co',
+    key: 'sb_publishable_3HRg2cwbbdW6f4TDoLOymw_G5Ei6TOC'
+};
+const supabase = createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.key);
+
+const CLOUDINARY_CONFIG = {
+    cloudName: "dzntegtwi",
+    uploadPreset: "unsigned_auto",
+    uploadUrl: "https://api.cloudinary.com/v1_1/dzntegtwi/upload"
+};
+
+// FORM SUBMIT
+const form = document.getElementById('conseilForm');
+const messageDiv = document.getElementById('message');
+
+form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    messageDiv.textContent = "Chargement...";
+
+    const titre = document.getElementById('titre').value.trim();
+    const description = document.getElementById('description').value.trim();
+    const contenu = document.getElementById('contenu').value.trim();
+    const categorie = document.getElementById('categorie').value;
+    const enVedette = document.getElementById('enVedette').value;
+    const imageFile = document.getElementById('image').files[0];
+
+    if (!imageFile) {
+        messageDiv.textContent = "Veuillez sélectionner une image.";
+        return;
+    }
+
+    try {
+        // Upload Cloudinary
+        const formData = new FormData();
+        formData.append('file', imageFile);
+        formData.append('upload_preset', CLOUDINARY_CONFIG.uploadPreset);
+
+        const cloudRes = await fetch(CLOUDINARY_CONFIG.uploadUrl, { method: 'POST', body: formData });
+        const cloudData = await cloudRes.json();
+        if (!cloudData.secure_url) throw new Error("Erreur Cloudinary");
+
+        // Insert Supabase
+        const { data, error } = await supabase.from('conseils').insert([{
+            titre,
+            description,
+            contenu,
+            categorie,
+            envedette: enVedette,
+            image_url: cloudData.secure_url,
+            cloudinary_id: cloudData.public_id
+        }]);
+
+        if (error) throw error;
+
+        messageDiv.textContent = "Conseil créé avec succès !";
+        form.reset();
+    } catch (err) {
+        console.error(err);
+        messageDiv.textContent = "Erreur lors de la création du conseil : " + err.message;
+    }
+});
+</script>
+
+</body>
+</html>

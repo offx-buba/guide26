@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conseils — Description</title>
+
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f5f5f5;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        h2 {
+            color: #065F45;
+            margin-bottom: 20px;
+        }
+
+        .card-wrapper {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .conseil-card {
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .1);
+            overflow: hidden;
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .conseil-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .conseil-card-content {
+            padding: 16px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .conseil-card h3 {
+            margin-bottom: 10px;
+            color: #065F45;
+        }
+
+        .btn-view {
+            display: inline-block;
+            padding: 10px 14px;
+            border-radius: 10px;
+            background: #065F45;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <!-- 🔹 Titre dynamique -->
+        <h2 id="page-title">Conseils</h2>
+
+        <!-- 🔹 Zone d'affichage des cards -->
+        <div id="conseil-list" class="card-wrapper"></div>
+
+    </div>
+
+    <!-- ===== JS pour Supabase et affichage ===== -->
+    <script type="module">
+        import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm";
+
+        document.addEventListener("DOMContentLoaded", async () => {
+
+            /* ===== CONFIG SUPABASE ===== */
+            const supabase = createClient(
+                "https://vsnubijgvtcqcykukupd.supabase.co",
+                "sb_publishable_3HRg2cwbbdW6f4TDoLOymw_G5Ei6TOC"
+            );
+
+            /* ===== 1 — récupérer la catégorie depuis l'URL ===== */
+            const params = new URLSearchParams(window.location.search);
+            const categorySlug = params.get("categorie") || "";
+            console.log("Catégorie slug :", categorySlug);
+
+            /* ===== 2 — traduction slug -> nom réel pour la base ===== */
+            const categoryMap = {
+                "transport": "Transport",
+                "hebergement": "Hébergement",
+                "voyage": "Voyage",
+                "securite": "Sécurité",
+                "meteo": "meteo"
+                
+            };
+
+            const category = categoryMap[categorySlug.toLowerCase()] || categorySlug;
+            console.log("Catégorie réelle :", category);
+
+            /* ===== 3 — titre page ===== */
+            const pageTitle = document.getElementById("page-title");
+            if (pageTitle) pageTitle.textContent = "Conseils — " + category.toUpperCase();
+
+            /* ===== 4 — container ===== */
+            const container = document.getElementById("conseil-list");
+            if (!container) {
+                console.error("Erreur : aucun container trouvé pour afficher les conseils !");
+                return;
+            }
+            container.innerHTML = "<p>Chargement...</p>";
+
+            /* ===== 5 — charger les données ===== */
+            try {
+                const { data, error } = await supabase
+                    .from("conseils")
+                    .select("*")
+                    .ilike("categorie", category); // insensible à la casse
+
+                console.log("Réponse Supabase :", { data, error });
+
+                container.innerHTML = "";
+
+                if (error) {
+                    console.error(error);
+                    container.innerHTML = "<p>Erreur lors du chargement des conseils.</p>";
+                    return;
+                }
+
+                if (!data || data.length === 0) {
+                    container.innerHTML = "<p>Aucun conseil pour cette catégorie.</p>";
+                    return;
+                }
+
+                /* ===== 6 — afficher les cards ===== */
+                data.forEach(item => {
+                    const image = item.image_url || item.Image || "https://via.placeholder.com/400x200";
+                    container.innerHTML += `
+                        <div class="conseil-card">
+                            <img src="${image}" alt="${item.titre || item.Title}">
+                            <div class="conseil-card-content">
+                                <h3>${item.titre || item.Title}</h3>
+                                <p>${item.description ?? item.Description ?? ""}</p>
+                                <a class="btn-view" href="article-conseil.html?id=${item.id}">
+                                    Voir le conseil
+                                </a>
+                            </div>
+                        </div>
+                    `;
+                });
+
+            } catch (err) {
+                console.error("Erreur générale :", err);
+                container.innerHTML = "<p>Erreur lors du chargement des conseils.</p>";
+            }
+
+        });
+    </script>
+
+</body>
+</html>

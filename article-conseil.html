@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conseil - JOJ Dakar 2026</title>
+  <style>
+    /* ===== VARIABLES ===== */
+    :root {
+      --primary: #065F45;
+      --secondary: #F6d238;
+      --light-bg: #f5f5f5;
+      --dark-text: #1a1a1a;
+      --gray-text: #555;
+      --card-bg: #fff;
+      --shadow: 0 4px 12px rgba(0,0,0,0.08);
+      --radius: 12px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--light-bg);
+      color: var(--dark-text);
+      line-height: 1.7;
+    }
+
+    .article-container {
+      max-width: 1000px;
+      margin: auto;
+      padding: 2rem 1rem;
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .article-header {
+      margin-bottom: 2rem;
+    }
+
+    .article-category {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      padding: 0.3rem 0.8rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .article-header h1 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .article-date {
+      font-size: 0.9rem;
+      color: var(--gray-text);
+      margin-bottom: 1rem;
+    }
+
+    .article-main {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    .article-content {
+      flex: 1 1 600px;
+    }
+
+    .article-body {
+      margin-top: 1.5rem;
+      font-size: 1.1rem;
+    }
+
+    .article-body p {
+      margin-bottom: 1.5rem;
+    }
+
+    .article-body h2, .article-body h3, .article-body h4 {
+      margin: 2rem 0 1rem;
+      color: var(--primary);
+    }
+
+    .article-image-container {
+      width: 100%;
+      max-height: 450px;
+      overflow: hidden;
+      border-radius: var(--radius);
+    }
+
+    .article-image {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .article-image-missing {
+      width: 100%;
+      height: 300px;
+      background: linear-gradient(135deg,#f0f0f0,#e0e0e0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gray-text);
+      font-size: 1rem;
+    }
+
+    .article-sidebar {
+      flex: 0 0 250px;
+    }
+
+    .sidebar-section {
+      margin-bottom: 2rem;
+    }
+
+    .sidebar-section h3 {
+      font-size: 1.1rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 0.5rem;
+    }
+
+    .related-articles {
+      list-style: none;
+    }
+
+    .related-articles li {
+      margin-bottom: 0.8rem;
+    }
+
+    .related-articles a {
+      text-decoration: none;
+      color: var(--dark-text);
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+    }
+
+    .related-articles a:hover {
+      color: var(--primary);
+      transform: translateX(3px);
+    }
+
+    .article-footer {
+      margin-top: 3rem;
+      border-top: 1px solid #ddd;
+      padding-top: 1.5rem;
+    }
+
+    .back-btn {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: var(--radius);
+      transition: all 0.2s ease;
+    }
+
+    .back-btn:hover {
+      background: var(--secondary);
+      color: var(--dark-text);
+    }
+
+    .loading-state, .error-state, .no-article-state {
+      text-align: center;
+      padding: 4rem 1rem;
+      color: var(--gray-text);
+      font-size: 1.1rem;
+    }
+
+    @media(max-width: 900px) {
+      .article-main {
+        flex-direction: column;
+      }
+
+      .article-sidebar {
+        flex: 1 1 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="article-container" id="articleContainer">
+  <div class="loading-state">
+    <p>Chargement du conseil...</p>
+  </div>
+</div>
+
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm";
+
+const supabase = createClient(
+  "https://vsnubijgvtcqcykukupd.supabase.co",
+  "sb_publishable_3HRg2cwbbdW6f4TDoLOymw_G5Ei6TOC"
+);
+
+const urlParams = new URLSearchParams(window.location.search);
+const conseilId = urlParams.get("id");
+
+const container = document.getElementById("articleContainer");
+
+if(!conseilId){
+  container.innerHTML = `
+    <div class="no-article-state">
+      <p>Aucun conseil sélectionné.</p>
+      <div class="article-footer">
+        <a class="back-btn" href="conseils.html">Retour aux conseils</a>
+      </div>
+    </div>
+  `;
+} else {
+  async function loadConseil(id){
+    container.innerHTML = '<div class="loading-state"><p>Chargement du conseil...</p></div>';
+
+    const { data, error } = await supabase
+      .from("conseils")
+      .select("id,titre,description,contenu,categorie,created_at,image_url")
+      .eq("id", id)
+      .single();
+
+    if(error || !data){
+      console.error("Erreur Supabase:", error);
+      container.innerHTML = `
+        <div class="error-state">
+          <p>Impossible de charger le conseil.</p>
+          <div class="article-footer">
+            <a class="back-btn" href="conseils.html">Retour aux conseils</a>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    const dateText = data.created_at ? new Date(data.created_at).toLocaleDateString('fr-FR',{
+      day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'
+    }) : "Date inconnue";
+
+    const imageHtml = data.image_url && data.image_url.trim() !== '' 
+      ? `<div class="article-image-container"><img class="article-image" src="${data.image_url}" alt="${data.titre}" loading="lazy" onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\\'article-image-missing\\'>Image non disponible</div>';"></div>` 
+      : `<div class="article-image-missing">Image non disponible</div>`;
+
+    // Contenu aéré, chaque paragraphe séparé
+    let contentHtml = '';
+    if(data.contenu && data.contenu.trim() !== ''){
+      const paragraphs = data.contenu.split(/\n+/).filter(p=>p.trim()!=='');
+      contentHtml = paragraphs.map(p=>`<p>${p}</p>`).join('');
+    } else if(data.description && data.description.trim()!==''){
+      contentHtml = `<p>${data.description}</p>`;
+    } else {
+      contentHtml = '<p>Aucun contenu disponible pour ce conseil.</p>';
+    }
+
+    const relatedHtml = `
+      <div class="sidebar-section">
+        <h3>Autres conseils</h3>
+        <ul class="related-articles">
+          <li><a href="article-conseils.html?id=1">Exemple Conseil 1</a></li>
+          <li><a href="article-conseils.html?id=2">Exemple Conseil 2</a></li>
+          <li><a href="article-conseils.html?id=3">Exemple Conseil 3</a></li>
+        </ul>
+      </div>
+    `;
+
+    container.innerHTML = `
+      <div class="article-header">
+        <span class="article-category">${data.categorie || "Conseil"}</span>
+        <div class="article-date">📅 Publié le ${dateText}</div>
+        <h1>${data.titre}</h1>
+      </div>
+
+      <div class="article-main">
+        <div class="article-content">
+          ${imageHtml}
+          <div class="article-body">
+            ${contentHtml}
+          </div>
+        </div>
+
+        <div class="article-sidebar">
+          ${relatedHtml}
+        </div>
+      </div>
+
+      <div class="article-footer">
+        <a class="back-btn" href="conseils.html">Retour aux conseils</a>
+      </div>
+    `;
+  }
+
+  loadConseil(conseilId);
+}
+</script>
+</body>
+</html>
